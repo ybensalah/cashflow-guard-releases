@@ -316,7 +316,7 @@
     <div class="container">
       <div class="badge">
         <span>●</span>
-        <span id="app-version-badge">Version 2.0.0 — Gratuit & 100 % Hors ligne</span>
+        <span id="app-version-badge">Version 2.1.0 — Gratuit & 100 % Hors ligne</span>
       </div>
       <h1>Maîtrisez la trésorerie et la liquidité de votre PME</h1>
       <p>
@@ -463,6 +463,9 @@
           <a class="btn btn-win" style="justify-content: center;" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Setup.exe">
             Télécharger Cashflow-Guard-Setup.exe
           </a>
+          <a class="btn btn-and" style="justify-content: center; padding: 10px 18px; font-size: 0.92rem;" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Portable.exe">
+            Version Portable sans installation (.exe)
+          </a>
           <div class="dl-note">
             <strong>Note Windows :</strong> Si Windows SmartScreen affiche un avertissement (logiciel indépendant), cliquez sur <em>« Informations complémentaires »</em> puis <em>« Exécuter quand même »</em>.
           </div>
@@ -509,7 +512,7 @@
     }
 
     // Met à jour automatiquement le numéro de version depuis version.json
-    fetch("https://raw.githubusercontent.com/ybensalah/cashflow-guard-releases/main/version.json")
+    fetch("https://raw.githubusercontent.com/ybensalah/cashflow-guard-releases/main/version.json", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data && data.version) {
