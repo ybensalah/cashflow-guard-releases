@@ -1,9 +1,9 @@
 {
-  "version": "2.1.0",
-  "releaseDate": "2026-12-16",
-  "notes": "Nouveautés v2.1.0 : 100 % Hors-Ligne & Onboarding vierge, Reconstruction spatiale PDF, Fallback OCR automatique & panneau Texte brut détecté, Précision comptable tunisienne (TND 3 décimales, TVA, RS TEJ, Altman Z-Score), Exports & Sauvegarde JSON stabilisés (88/88 tests validés).",
+  "version": "2.2.0",
+  "releaseDate": "2026-12-17",
+  "notes": "Nouveautés v2.2.0 : optimisations de performance, stabilité et sécurité.",
   "downloads": {
-    "windows": "https://github.com/ybensalah/cashflow-guard-releases/releases/download/v2.1.0/Cashflow-Guard-Setup.exe",
-    "android": "https://github.com/ybensalah/cashflow-guard-releases/releases/download/v2.1.0/Cashflow-Guard.apk"
+    "windows": "https://github.com/ybensalah/cashflow-guard-releases/releases/download/v2.2.0/Cashflow-Guard-Setup.exe",
+    "android": "https://github.com/ybensalah/cashflow-guard-releases/releases/download/v2.2.0/Cashflow-Guard.apk"
   }
 }
