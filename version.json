@@ -1,9 +1,9 @@
 {
-  "version": "2.2.0",
+  "version": "2.2.2",
   "releaseDate": "2026-12-17",
-  "notes": "Nouveautés v2.2.0 : optimisations de performance, stabilité et sécurité.",
+  "notes": "Nouveautés v2.2.2 : optimisations de performance, stabilité et sécurité.",
   "downloads": {
-    "windows": "https://github.com/ybensalah/cashflow-guard-releases/releases/download/v2.2.0/Cashflow-Guard-Setup.exe",
-    "android": "https://github.com/ybensalah/cashflow-guard-releases/releases/download/v2.2.0/Cashflow-Guard.apk"
+    "windows": "https://github.com/ybensalah/cashflow-guard-releases/releases/download/v2.2.2/Cashflow-Guard-Setup.exe",
+    "android": "https://github.com/ybensalah/cashflow-guard-releases/releases/download/v2.2.2/Cashflow-Guard.apk"
   }
 }
