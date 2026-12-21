@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cashflow Guard — Gestion de Trésorerie & Fiscalité pour PME</title>
-  <meta name="description" content="Logiciel autonome 100 % hors ligne de gestion de trésorerie, fiscalité tunisienne (Jibaya, TVA, RS) et suivi de chèques et traites pour PME. Disponible sur Windows et Android." />
+  <title>Compta Clair — Pilotage BI, Trésorerie & Fiscalité pour PME et Cabinets</title>
+  <meta name="description" content="Logiciel autonome 100 % hors ligne de pilotage BI, gestion de trésorerie, simulateur Stress-Test et fiscalité tunisienne (Jibaya, TVA, RS) pour PME et cabinets. Disponible sur Windows et Android." />
   <style>
     :root {
       --bg: #0b1120;
@@ -114,7 +114,7 @@
     .hero p {
       font-size: 1.1rem;
       color: var(--muted);
-      max-width: 650px;
+      max-width: 670px;
       margin: 0 auto 34px;
     }
     .btn-group {
@@ -150,7 +150,7 @@
     section { padding: 72px 0; }
     .section-header {
       text-align: center;
-      max-width: 650px;
+      max-width: 660px;
       margin: 0 auto 48px;
     }
     .section-header h2 {
@@ -255,6 +255,14 @@
       flex-direction: column;
       gap: 14px;
     }
+    .dl-sublink {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #6ee7b7;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .dl-sublink:hover { color: #a7f3d0; }
     .dl-note {
       font-size: 0.85rem;
       color: var(--muted);
@@ -299,7 +307,7 @@
             <path d="M9 12l2 2 4-4"/>
           </svg>
         </div>
-        <span>Cashflow Guard</span>
+        <span>Compta Clair</span>
       </a>
       <nav class="nav-links">
         <a href="#fonctionnalites">Fonctionnalités</a>
@@ -316,24 +324,25 @@
     <div class="container">
       <div class="badge">
         <span>●</span>
-        <span id="app-version-badge">Version 2.4.0 — Gratuit & 100 % Hors ligne</span>
+        <span id="app-version-badge">Version 2.5.0 — Gratuit & 100 % Hors ligne</span>
       </div>
-      <h1>Maîtrisez la trésorerie et la fiscalité de votre PME</h1>
+      <h1>Pilotez la trésorerie, la BI et la fiscalité de vos PME avec clarté</h1>
       <p>
-        Cashflow Guard centralise vos prévisions de cashflow, votre module fiscal tunisien (Jibaya, TVA, RS, acomptes)
-        et votre portefeuille de chèques et traites dans une application rapide, autonome et totalement privée.
+        <strong>Compta Clair</strong> (anciennement Cashflow Guard) réunit votre Hub Tableau de bord BI à 4 onglets,
+        votre Simulateur Stress-Test avancé, votre module fiscal tunisien (Jibaya, TVA, RS) et votre suivi de chèques et traites
+        dans une application rapide, autonome et totalement privée.
       </p>
       <div class="btn-group">
-        <a class="btn btn-win js-dl-win" href="https://github.com/ybensalah/cashflow-guard-releases/releases/download/v2.4.0/Cashflow-Guard-Setup.exe">
+        <a class="btn btn-win js-dl-win" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Setup.exe">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
           Télécharger pour Windows (.exe)
         </a>
-        <a class="btn btn-and js-dl-and" href="https://github.com/ybensalah/cashflow-guard-releases/releases/download/v2.4.0/Cashflow-Guard-v2.4.0.apk">
+        <a class="btn btn-and js-dl-and" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard.apk">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341a.999.999 0 1 1-1.998 0 .999.999 0 0 1 1.998 0zm-9.048 0a.999.999 0 1 1-1.998 0 .999.999 0 0 1 1.998 0zM17.9 9.2l1.6-2.7a.5.5 0 1 0-.86-.5l-1.66 2.8A9.8 9.8 0 0 0 12 7.5c-1.82 0-3.52.47-4.98 1.3L5.36 6a.5.5 0 1 0-.86.5L6.1 9.2C3.56 10.7 2 13.3 2 16.5V18h20v-1.5c0-3.2-1.56-5.8-4.1-7.3z"/></svg>
           Télécharger pour Android (.apk)
         </a>
       </div>
-      <p class="hero-meta">Installation directe • Aucune création de compte requise • Mises à jour notifiées automatiquement</p>
+      <p class="hero-meta">Modes Clair & Sombre natifs • Expérience Cabinet-first • Aucune création de compte requise</p>
     </div>
   </section>
 
@@ -341,29 +350,29 @@
   <section id="fonctionnalites">
     <div class="container">
       <div class="section-header">
-        <h2>Tout ce qu'il faut pour sécuriser votre cashflow</h2>
-        <p>Conçu pour les dirigeants de PME, comptables et responsables financiers qui veulent de la clarté sans complexité.</p>
+        <h2>Un cockpit complet pour sécuriser chaque décision financière</h2>
+        <p>Pensé pour les cabinets comptables, dirigeants de PME et responsables financiers qui recherchent précision et rapidité.</p>
       </div>
       <div class="grid">
         <div class="card">
           <div class="card-icon">📊</div>
-          <h3>Prévision & Cash Réel</h3>
-          <p>Anticipez vos encaissements et décaissements sur 13 semaines / 12 mois avec distinction claire entre Cash Réel disponible et provisions fiscales réservées.</p>
+          <h3>Hub Tableau de bord BI (4 onglets)</h3>
+          <p>Filtrage croisé style Power BI (périodes, flux, catégories, Top 5 Tiers), Trésorerie détaillée, Analyse financière (ratios, Altman) et Simulateur dans une interface Clair/Sombre.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎛️</div>
+          <h3>Simulateur Stress-Test avancé</h3>
+          <p>6 curseurs symétriques calibrés, scénarios en 1 clic (Tension BFR, Cash-First), synthèse Avant → Après, détection du point de rupture et export PDF Stress-Test.</p>
         </div>
         <div class="card">
           <div class="card-icon">🏛️</div>
-          <h3>Module Fiscal Tunisien</h3>
-          <p>Déclaration mensuelle prête pour Jibaya (TVA, RS, TCL, TFP, FOPROLOS, Timbre), certificats RS en PDF, acomptes provisionnels, alertes J-5 et simulateur de pénalités CDPF.</p>
+          <h3>Module Fiscal Tunisien & Cabinet</h3>
+          <p>Déclaration mensuelle prête pour Jibaya (TVA, RS, TCL, TFP, FOPROLOS, Timbre), certificats RS en PDF, acomptes, alertes J-5, simulateur CDPF et marque blanche Cabinet.</p>
         </div>
         <div class="card">
           <div class="card-icon">🧾</div>
-          <h3>Portefeuille Chèques & Traites</h3>
-          <p>Suivez facilement vos effets de commerce, dates d'échéance et statuts de règlement (en portefeuille, remis à l'encaissement, payé ou impayé).</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">📁</div>
-          <h3>Exports & Mises à jour</h3>
-          <p>Exportez vos déclarations et sauvegardes (PDF, CSV, JSON) en un clic et profitez de mises à jour fluides sur Windows et Android.</p>
+          <h3>Chèques, Traites & Exports</h3>
+          <p>Suivez votre portefeuille d'effets de commerce (échéances, remises, impayés), exportez vos rapports (PDF, CSV, JSON) et profitez des mises à jour fluides sur Windows & Android.</p>
         </div>
       </div>
     </div>
@@ -376,12 +385,12 @@
         <div>
           <h2>Vos données financières restent chez vous. Point final.</h2>
           <p>
-            Contrairement aux plateformes Cloud, Cashflow Guard fonctionne selon une architecture <strong>100 % hors ligne (Offline-First)</strong>.
-            Vos chiffres d'affaires, chèques et soldes bancaires ne quittent jamais votre PC ou votre smartphone.
+            Contrairement aux plateformes Cloud, <strong>Compta Clair</strong> fonctionne selon une architecture <strong>100 % hors ligne (Offline-First)</strong>.
+            Vos chiffres d'affaires, dossiers clients, chèques et soldes bancaires ne quittent jamais votre PC ou votre smartphone.
           </p>
         </div>
         <ul class="check-list">
-          <li><span class="check-dot">✓</span> Fonctionne sans connexion Internet au bureau comme en déplacement</li>
+          <li><span class="check-dot">✓</span> Fonctionne sans connexion Internet au cabinet comme en déplacement</li>
           <li><span class="check-dot">✓</span> Confidentialité totale : zéro serveur tiers, zéro fuite de données</li>
           <li><span class="check-dot">✓</span> Sauvegarde et restauration locale de votre base à tout moment</li>
           <li><span class="check-dot">✓</span> Démarrage instantané sur Windows et Android</li>
@@ -399,14 +408,14 @@
     <div class="container">
       <div class="section-header">
         <h2>Des offres simples et transparentes</h2>
-        <p>Choisissez la licence adaptée à votre entreprise. Activation rapide par clé d'accès personnelle.</p>
+        <p>Choisissez la licence adaptée à votre entreprise ou votre cabinet. Activation rapide par clé d'accès personnelle.</p>
       </div>
       <div class="pricing-grid">
         <div class="price-card">
           <div>
             <h3>Découverte</h3>
             <div class="price-tag">0 DT <span>/ essai</span></div>
-            <p style="color: var(--muted); font-size: 0.92rem;">Pour tester Cashflow Guard sur votre activité.</p>
+            <p style="color: var(--muted); font-size: 0.92rem;">Pour tester Compta Clair sur votre activité.</p>
             <ul class="price-features">
               <li>Application Windows & Android</li>
               <li>Mode 100 % hors ligne</li>
@@ -423,19 +432,19 @@
             <p style="color: var(--muted); font-size: 0.92rem;">Flexibilité totale sans engagement annuel.</p>
             <ul class="price-features">
               <li>Accès complet illimité (Windows + Android)</li>
-              <li>Module Fiscal Tunisien & Portefeuille chèques/traites</li>
+              <li>Hub BI, Simulateur Stress-Test & Module Fiscal Tunisien</li>
               <li>Toutes les mises à jour incluses</li>
               <li>Support prioritaire</li>
             </ul>
           </div>
-          <a href="mailto:contact@cashflowguard.tn?subject=Abonnement%20Mensuel%20Cashflow%20Guard" class="btn btn-win" style="justify-content: center;">Demander une licence</a>
+          <a href="mailto:contact@cashflowguard.tn?subject=Abonnement%20Mensuel%20Compta%20Clair" class="btn btn-win" style="justify-content: center;">Demander une licence</a>
         </div>
 
         <div class="price-card">
           <div>
             <h3>Abonnement Annuel</h3>
             <div class="price-tag">490 DT <span>/ an</span></div>
-            <p style="color: var(--muted); font-size: 0.92rem;">Économisez 2 mois pour votre PME.</p>
+            <p style="color: var(--muted); font-size: 0.92rem;">Économisez 2 mois pour votre PME ou cabinet.</p>
             <ul class="price-features">
               <li>Toutes les fonctionnalités du plan Mensuel</li>
               <li>2 mois offerts sur l'année</li>
@@ -443,7 +452,7 @@
               <li>Mises à jour majeures incluses</li>
             </ul>
           </div>
-          <a href="mailto:contact@cashflowguard.tn?subject=Abonnement%20Annuel%20Cashflow%20Guard" class="btn btn-and" style="justify-content: center;">Demander une licence</a>
+          <a href="mailto:contact@cashflowguard.tn?subject=Abonnement%20Annuel%20Compta%20Clair" class="btn btn-and" style="justify-content: center;">Demander une licence</a>
         </div>
       </div>
     </div>
@@ -453,15 +462,18 @@
   <section id="telecharger">
     <div class="container">
       <div class="section-header">
-        <h2>Télécharger Cashflow Guard</h2>
+        <h2>Télécharger Compta Clair</h2>
         <p>Téléchargez toujours la dernière version officielle hébergée directement sur GitHub Releases.</p>
       </div>
       <div class="dl-grid">
         <div class="dl-card">
           <h3>💻 Version Windows (PC)</h3>
           <p style="color: var(--muted); font-size: 0.95rem;">Installateur complet pour Windows 10 / 11 (64-bit). Fonctionne 100 % hors ligne.</p>
-          <a class="btn btn-win js-dl-win" style="justify-content: center;" href="https://github.com/ybensalah/cashflow-guard-releases/releases/download/v2.4.0/Cashflow-Guard-Setup.exe">
-            Télécharger Cashflow-Guard-Setup.exe
+          <a class="btn btn-win js-dl-win" style="justify-content: center;" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Setup.exe">
+            Télécharger pour Windows (Setup .exe)
+          </a>
+          <a class="dl-sublink" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Portable.exe">
+            Ou télécharger la version Portable (.exe sans installation)
           </a>
           <div class="dl-note">
             <strong>Note Windows :</strong> Si Windows SmartScreen affiche un avertissement (logiciel indépendant), cliquez sur <em>« Informations complémentaires »</em> puis <em>« Exécuter quand même »</em>.
@@ -470,9 +482,9 @@
 
         <div class="dl-card">
           <h3>📱 Version Android (Smartphone)</h3>
-          <p style="color: var(--muted); font-size: 0.95rem;">Application native légère (APK) pour consulter et gérer votre trésorerie partout.</p>
-          <a id="dl-and-card-btn" class="btn btn-and js-dl-and" style="justify-content: center;" href="https://github.com/ybensalah/cashflow-guard-releases/releases/download/v2.4.0/Cashflow-Guard-v2.4.0.apk">
-            Télécharger Cashflow-Guard-v2.4.0.apk
+          <p style="color: var(--muted); font-size: 0.95rem;">Application native légère (APK signé) pour consulter et piloter votre trésorerie partout.</p>
+          <a id="dl-and-card-btn" class="btn btn-and js-dl-and" style="justify-content: center;" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard.apk">
+            Télécharger pour Android (v2.5.0 .apk)
           </a>
           <div class="dl-note">
             <strong>Note Android :</strong> Lors de l'installation du fichier APK, autorisez l'option <em>« Installer des applications inconnues »</em> si votre téléphone le demande.
@@ -490,7 +502,7 @@
         <a href="#fonctionnalites">Fonctionnalités</a>
         <a href="#telecharger">Téléchargements</a>
       </div>
-      <p>© 2026 Cashflow Guard. Tous droits réservés.</p>
+      <p>© 2026 Compta Clair. Tous droits réservés.</p>
     </div>
   </footer>
 
@@ -523,7 +535,7 @@
           }
           const andCardBtn = document.getElementById("dl-and-card-btn");
           if (andCardBtn) {
-            andCardBtn.textContent = `Télécharger Cashflow-Guard-v${data.version}.apk`;
+            andCardBtn.textContent = `Télécharger pour Android (v${data.version} .apk)`;
           }
         }
 
