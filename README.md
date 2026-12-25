@@ -1,27 +1,30 @@
 # 🛡️ Compta Clair — Releases Officielles
 
-**Compta Clair** *(anciennement Cashflow Guard)* est un logiciel autonome (**100 % hors ligne**) de pilotage BI, gestion de trésorerie, simulation financière et suivi fiscal conçu pour les **PME et cabinets comptables tunisiens**.
+**Compta Clair** est un logiciel autonome (**100 % hors ligne**) de pilotage BI, gestion de trésorerie, simulation financière et suivi fiscal conçu pour les **PME et cabinets comptables tunisiens**.
 
-![Version](https://img.shields.io/badge/Version-2.5.0-10b981?style=flat-square)
+![Version](https://img.shields.io/badge/Version-2.5.1-10b981?style=flat-square)
 ![Plateformes](https://img.shields.io/badge/Plateformes-Windows%20%7C%20Android-3b82f6?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Mode-100%25%20Hors%20ligne-111827?style=flat-square)
 
 ---
 
-## 📥 Téléchargements (Dernière version — v2.5.0)
+## 📥 Téléchargements (Dernière version — v2.5.1)
 
 | Plateforme | Fichier | Lien direct |
 | :--- | :--- | :--- |
-| 💻 **Windows (Installateur 64-bit)** | `Cashflow-Guard-Setup.exe` | [Télécharger pour Windows (Setup)](https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Setup.exe) |
-| 💻 **Windows (Version Portable)** | `Cashflow-Guard-Portable.exe` | [Télécharger pour Windows (Portable)](https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Portable.exe) |
-| 📱 **Android (Smartphone — APK signé)** | `Cashflow-Guard.apk` | [Télécharger pour Android](https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard.apk) |
+| 💻 **Windows (Installateur 64-bit)** | `Compta-Clair-Setup.exe` | [Télécharger pour Windows (Setup)](https://github.com/ybensalah/compta-clair-releases/releases/latest/download/Compta-Clair-Setup.exe) |
+| 💻 **Windows (Version Portable)** | `Compta-Clair-Portable.exe` | [Télécharger pour Windows (Portable)](https://github.com/ybensalah/compta-clair-releases/releases/latest/download/Compta-Clair-Portable.exe) |
+| 📱 **Android (Smartphone — APK signé)** | `Compta-Clair.apk` | [Télécharger pour Android](https://github.com/ybensalah/compta-clair-releases/releases/latest/download/Compta-Clair.apk) |
 
-> 🌐 **Page officielle de téléchargement :** [Accéder au site web](https://ybensalah.github.io/cashflow-guard-releases/)  
-> 📋 **Historique complet :** [Voir toutes les Releases](https://github.com/ybensalah/cashflow-guard-releases/releases)
+> 🌐 **Page officielle de téléchargement :** [Accéder au site web](https://ybensalah.github.io/compta-clair-releases/)  
+> 📋 **Historique complet :** [Voir toutes les Releases](https://github.com/ybensalah/compta-clair-releases/releases)
 
 ---
 
-## ✨ Nouveautés v2.5.0 & Fonctionnalités principales
+## ✨ Nouveautés v2.5.1 & Fonctionnalités principales
+
+- **🔐 Mise à jour obligatoire (Force Update) compatible Offline-First :** Vérification SemVer stricte (`minRequiredVersion`), verrou local persistant hors ligne, écran bloquant Clair/Sombre et **export JSON de secours** intégré.
+- **🏷️ Identifiants & binaires Compta Clair unifiés :** `Compta-Clair-Setup.exe`, `Compta-Clair-Portable.exe`, `Compta-Clair.apk` (`tn.comptaclair.app` / `tn.comptaclair.desktop`) et icônes natives Windows/Android régénérées depuis le logo officiel.
 
 - **📊 Hub Tableau de bord BI (4 onglets unifiés) :**
   - **Pilotage BI interactif :** Filtrage croisé style Power BI (périodes, flux, catégories, Top 5 Tiers et tableau drill-down synchronisé).

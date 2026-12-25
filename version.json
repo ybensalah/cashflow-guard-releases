@@ -1,9 +1,11 @@
 {
-  "version": "2.5.0",
-  "releaseDate": "2026-12-20",
-  "notes": "Nouveautés v2.5.0 : Compta Clair — refonte UI/UX Clair & Sombre, Hub Tableau de bord BI interactif (4 onglets), Simulateur Stress-Test avancé et expérience Cabinet-first.",
+  "version": "2.5.1",
+  "minRequiredVersion": "2.5.1",
+  "releaseDate": "2026-12-25",
+  "notes": "Nouveautés v2.5.1 : mécanisme de mise à jour obligatoire (Force Update) compatible Offline-First avec verrou local persistant, export JSON de secours, identifiants Compta Clair unifiés et correctifs d'icônes natives Windows/Android.",
   "downloads": {
-    "windows": "https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Setup.exe",
-    "android": "https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard.apk"
+    "windows": "https://github.com/ybensalah/compta-clair-releases/releases/latest/download/Compta-Clair-Setup.exe",
+    "portable": "https://github.com/ybensalah/compta-clair-releases/releases/latest/download/Compta-Clair-Portable.exe",
+    "android": "https://github.com/ybensalah/compta-clair-releases/releases/latest/download/Compta-Clair.apk"
   }
 }
