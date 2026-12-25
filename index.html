@@ -1,557 +1,2606 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Compta Clair — Pilotage BI, Trésorerie & Fiscalité pour PME et Cabinets</title>
-  <meta name="description" content="Logiciel autonome 100 % hors ligne de pilotage BI, gestion de trésorerie, simulateur Stress-Test et fiscalité tunisienne (Jibaya, TVA, RS) pour PME et cabinets. Disponible sur Windows et Android." />
+  <title>Compta Clair — Pilotage BI, Trésorerie &amp; Fiscalité pour PME et Cabinets</title>
+  <meta name="description" content="Logiciel autonome 100 % hors ligne de pilotage BI, gestion de trésorerie, simulateur Stress-Test et fiscalité tunisienne (Jibaya, TVA, RS, CNSS) pour PME et cabinets comptables. Windows et Android." />
+  <link rel="canonical" href="https://ybensalah.github.io/cashflow-guard-releases/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+
+  <!-- Open Graph / Partage -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_TN" />
+  <meta property="og:url" content="https://ybensalah.github.io/cashflow-guard-releases/" />
+  <meta property="og:title" content="Compta Clair — Pilotage BI, Trésorerie &amp; Fiscalité tunisienne" />
+  <meta property="og:description" content="Application locale 100 % hors ligne pour PME et cabinets comptables tunisiens. Hub BI 4 onglets, Stress-Test, Jibaya, chèques/traites et paie CNSS sur Windows &amp; Android." />
+  <meta property="og:image" content="https://ybensalah.github.io/cashflow-guard-releases/assets/screen-bi.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Compta Clair — Pilotage BI, Trésorerie &amp; Fiscalité tunisienne" />
+  <meta name="twitter:description" content="Logiciel autonome hors ligne pour PME et cabinets comptables tunisiens (Windows &amp; Android)." />
+  <meta name="twitter:image" content="https://ybensalah.github.io/cashflow-guard-releases/assets/screen-bi.webp" />
+  <meta name="theme-color" content="#FAFAF8" id="meta-theme-color" />
+
+  <!-- Typographie : Plus Jakarta Sans (interface) + IBM Plex Mono (chiffres & codes fiscaux) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    /* Applique le thème sauvegardé avant le premier rendu (Clair par défaut) */
+    (function () {
+      try {
+        var saved = localStorage.getItem("cc-landing-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+          var meta = document.getElementById("meta-theme-color");
+          if (meta) meta.setAttribute("content", saved === "dark" ? "#0A111E" : "#FAFAF8");
+        }
+      } catch (e) {
+        /* Stockage indisponible : mode clair conservé */
+      }
+    })();
+  </script>
+
   <style>
+    /* =====================================================================
+       DESIGN SYSTEM — COMPTA CLAIR (Précision éditoriale, 60 / 30 / 10)
+       Mode Clair par défaut + Mode Sombre fidèle à l'app (#0A111E)
+       ===================================================================== */
     :root {
-      --bg: #0b1120;
-      --bg-card: #111827;
-      --bg-card-hover: #172033;
-      --border: #1f2937;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --primary: #10b981;
-      --primary-hover: #059669;
-      --secondary: #3b82f6;
-      --secondary-hover: #2563eb;
-      --radius: 14px;
+      /* Palette Clair */
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --surface-subtle: #F2F3EF;
+      --surface-contrast: #0A111E;
+      --text-on-contrast: #F1F5F9;
+      --muted-on-contrast: #94A3B8;
+      --border: #DEE2DC;
+      --border-strong: #C6CCC3;
+
+      --ink: #0A111E;
+      --ink-secondary: #3B4657;
+      --ink-muted: #526071;
+
+      /* Accent de marque unique (contraste AA >= 5.4:1 avec #FFFFFF) */
+      --accent: #047857;
+      --accent-hover: #065F46;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #E9F5F0;
+      --accent-border: #A7D7C5;
+      --accent-text: #065F46;
+
+      /* Sémantiques métier discrètes (données / alertes uniquement) */
+      --warn-bg: #FEF7E6;
+      --warn-border: #E8CF96;
+      --warn-text: #7A4B00;
+      --risk-text: #991B1B;
+      --risk-bg: #FEF2F2;
+      --risk-border: #FECACA;
+
+      /* Typographie */
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      /* Échelle d'espacement (multiples de 4px / 8px) */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --space-20: 80px;
+      --space-24: 96px;
+      --space-28: 112px;
+
+      /* Rayons */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+
+      /* Mise en page */
+      --container: 1180px;
+      --header-h: 68px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    [data-theme="dark"] {
+      --bg: #0A111E;
+      --surface: #111827;
+      --surface-subtle: #162033;
+      --surface-contrast: #060B14;
+      --text-on-contrast: #F1F5F9;
+      --muted-on-contrast: #94A3B8;
+      --border: #1F2937;
+      --border-strong: #334155;
+
+      --ink: #F1F5F9;
+      --ink-secondary: #CBD5E1;
+      --ink-muted: #94A3B8;
+
+      --accent: #10B981;
+      --accent-hover: #34D399;
+      --accent-ink: #041E14;
+      --accent-soft: #0C2B22;
+      --accent-border: #145A43;
+      --accent-text: #34D399;
+
+      --warn-bg: #261B07;
+      --warn-border: #593E0C;
+      --warn-text: #FCD34D;
+      --risk-text: #FCA5A5;
+      --risk-bg: #2A1215;
+      --risk-border: #5C2228;
+    }
+
+    /* Reset sobre */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + var(--space-6)); }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
       line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-
+    h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    img, svg { display: block; }
+    img { max-width: 100%; height: auto; }
 
-    /* Classe qui cache la section Tarifs tant que SHOW_PRICING = false */
+    /* Accessibilité : Focus & lien d'évitement */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: var(--space-4);
+      z-index: 100;
+      background: var(--ink);
+      color: var(--bg);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .skip-link:focus { top: var(--space-3); }
+
+    /* Utilitaires */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--space-5);
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
     .pricing-hidden { display: none !important; }
+    .is-hidden { display: none !important; }
 
-    /* Navbar */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(11, 17, 32, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+    /* Eyebrow sobre (sans pastille lumineuse) */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: var(--space-3);
     }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
       font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      max-width: 22ch;
     }
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--primary), #047857);
+    .section-lead {
+      margin-top: var(--space-4);
+      font-size: 1.03rem;
+      color: var(--ink-muted);
+      max-width: 62ch;
+    }
+    .section-head {
+      margin-bottom: var(--space-12);
+    }
+    .section-head-split {
       display: grid;
-      place-items: center;
-      color: #fff;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: end;
+      margin-bottom: var(--space-12);
     }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta {
-      background: var(--primary);
-      color: #052e16 !important;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 8px;
-      transition: background 0.2s;
-    }
-    .nav-cta:hover { background: var(--primary-hover); color: #fff !important; }
 
-    /* Hero */
-    .hero {
-      padding: 84px 0 64px;
-      text-align: center;
-      background: radial-gradient(circle at top, rgba(16, 185, 129, 0.14), transparent 55%);
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #6ee7b7;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 22px;
-    }
-    .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.4rem);
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      max-width: 820px;
-      margin: 0 auto 18px;
-    }
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 670px;
-      margin: 0 auto 34px;
-    }
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-    }
+    /* Boutons sobres */
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 14px 24px;
-      border-radius: 10px;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 46px;
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
       font-weight: 600;
-      font-size: 1rem;
-      transition: transform 0.15s, background 0.2s;
-      cursor: pointer;
-      border: none;
+      line-height: 1.2;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      white-space: nowrap;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-win { background: var(--primary); color: #052e16; }
-    .btn-win:hover { background: var(--primary-hover); color: #fff; }
-    .btn-and { background: var(--bg-card); color: var(--text); border: 1px solid #374151; }
-    .btn-and:hover { background: var(--bg-card-hover); border-color: var(--primary); }
-    .hero-meta {
-      margin-top: 18px;
-      font-size: 0.88rem;
-      color: var(--muted);
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
     }
-
-    /* Sections */
-    section { padding: 72px 0; }
-    .section-header {
-      text-align: center;
-      max-width: 660px;
-      margin: 0 auto 48px;
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
-    .section-header h2 {
-      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
     }
-    .section-header p { color: var(--muted); }
-
-    /* Cards Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      border-color: var(--ink-muted);
     }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .card:hover { border-color: rgba(16, 185, 129, 0.45); transform: translateY(-3px); }
-    .card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: rgba(16, 185, 129, 0.12);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      margin-bottom: 16px;
-      font-size: 1.25rem;
-    }
-    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-
-    /* Offline Banner */
-    .offline-box {
-      background: linear-gradient(135deg, #111827, #0f1f2e);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 18px;
-      padding: 40px 32px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 32px;
+    .btn-ghost-link {
+      display: inline-flex;
       align-items: center;
-    }
-    .offline-box h2 { font-size: 1.8rem; margin-bottom: 12px; }
-    .offline-box p { color: var(--muted); margin-bottom: 16px; }
-    .check-list { list-style: none; display: grid; gap: 10px; }
-    .check-list li { display: flex; align-items: center; gap: 10px; font-size: 0.96rem; }
-    .check-dot { color: var(--primary); font-weight: 700; }
-
-    /* Pricing (caché par défaut via .pricing-hidden) */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
-    }
-    .price-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 30px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .price-card.featured {
-      border-color: var(--primary);
-      box-shadow: 0 0 30px rgba(16, 185, 129, 0.12);
-    }
-    .price-tag {
-      font-size: 2rem;
-      font-weight: 800;
-      margin: 14px 0 6px;
-    }
-    .price-tag span { font-size: 0.95rem; font-weight: 400; color: var(--muted); }
-    .price-features {
-      list-style: none;
-      margin: 20px 0 26px;
-      display: grid;
-      gap: 10px;
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-    .price-features li::before { content: "✓ "; color: var(--primary); font-weight: 700; }
-
-    /* Download Section */
-    .dl-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-    }
-    .dl-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .dl-sublink {
-      text-align: center;
-      font-size: 0.88rem;
-      color: #6ee7b7;
+      gap: var(--space-2);
+      min-height: 44px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
       text-decoration: underline;
-      text-underline-offset: 3px;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 4px;
+      transition: color 150ms ease, text-decoration-color 150ms ease;
     }
-    .dl-sublink:hover { color: #a7f3d0; }
-    .dl-note {
-      font-size: 0.85rem;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.03);
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+    .btn-ghost-link:hover {
+      color: var(--accent-text);
+      text-decoration-color: var(--accent-text);
     }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-      text-align: center;
-      color: var(--muted);
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-2) var(--space-4);
       font-size: 0.9rem;
     }
-    footer .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    footer a:hover { color: var(--primary); }
+    .icon-sm { width: 18px; height: 18px; flex-shrink: 0; }
+    .icon-md { width: 20px; height: 20px; flex-shrink: 0; }
+    .icon-lg { width: 24px; height: 24px; flex-shrink: 0; }
 
-    @media (max-width: 680px) {
-      .nav-links { display: none; }
-      .hero { padding: 60px 0 48px; }
+    /* =====================================================================
+       NAVIGATION (opaque, 1px border, zéro glassmorphism)
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      min-height: var(--header-h);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0A111E;
+      border: 1px solid var(--border);
+    }
+    .brand-mark img {
+      width: 32px;
+      height: 32px;
+      object-fit: cover;
+    }
+    .brand-mark-fallback {
+      display: none;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      color: #10B981;
+    }
+    .brand-mark.is-fallback img { display: none; }
+    .brand-mark.is-fallback .brand-mark-fallback { display: flex; }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-name {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: var(--space-6);
+    }
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 150ms ease;
+    }
+    .nav-link:hover { color: var(--ink); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .icon-btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .theme-icon-sun { display: none; }
+    .theme-icon-moon { display: block; }
+    [data-theme="dark"] .theme-icon-sun { display: block; }
+    [data-theme="dark"] .theme-icon-moon { display: none; }
+
+    .nav-mobile-cta {
+      min-height: 44px;
+      padding: 0 var(--space-3);
+      font-size: 0.85rem;
+    }
+    .menu-btn { display: inline-flex; }
+    .menu-btn .menu-icon-close { display: none; }
+    .menu-btn[aria-expanded="true"] .menu-icon-open { display: none; }
+    .menu-btn[aria-expanded="true"] .menu-icon-close { display: block; }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: var(--space-3) var(--space-5) var(--space-5);
+    }
+    .mobile-drawer.is-open { display: block; }
+    .mobile-drawer-links {
+      display: grid;
+      gap: var(--space-1);
+    }
+    .mobile-drawer-links a {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-2);
+      border-radius: var(--radius-sm);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+    .mobile-drawer-links a:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    /* =====================================================================
+       HERO ASYMÉTRIQUE (2 colonnes : texte + aperçu réel du logiciel)
+       ===================================================================== */
+    .hero {
+      padding: var(--space-12) 0 var(--space-16);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-10);
+      align-items: center;
+    }
+    .hero-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2) var(--space-4);
+      margin-bottom: var(--space-5);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    .version-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px var(--space-2);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.09;
+      letter-spacing: -0.032em;
+      color: var(--ink);
+      max-width: 17ch;
+    }
+    .hero-lead {
+      margin-top: var(--space-5);
+      font-size: 1.06rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+    }
+    .hero-actions {
+      margin-top: var(--space-8);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3) var(--space-5);
+    }
+    .hero-reassurance {
+      margin-top: var(--space-5);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-5);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .hero-reassurance span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-os-note {
+      margin-top: var(--space-2);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Cadre fenêtre sobre (Hero + Galerie) */
+    .app-frame {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .app-frame-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+    .app-frame-title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--ink-secondary);
+      font-weight: 500;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .app-frame-status {
+      flex-shrink: 0;
+      color: var(--accent-text);
+    }
+    .screen-slot {
+      position: relative;
+      background: #0A111E;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+    .screen-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .screen-slot.is-fallback img { display: none; }
+    .screen-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: var(--space-5);
+      background: var(--surface);
+      color: var(--ink);
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+    .screen-slot.is-fallback .screen-fallback { display: flex; }
+
+    /* Cadre mobile dédié dans la galerie */
+    .phone-frame {
+      max-width: 300px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .phone-slot {
+      aspect-ratio: 420 / 820;
+      background: #0A111E;
+      overflow: hidden;
+    }
+    .phone-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .phone-slot.is-fallback img { display: none; }
+    .phone-slot.is-fallback .screen-fallback { display: flex; }
+
+    /* Éléments filaires sobres (affichés uniquement tant que le WebP manque) */
+    .wire-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--border);
+    }
+    .wire-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .wire-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+    }
+    .wire-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2);
+    }
+    .wire-kpi {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: var(--space-3);
+    }
+    .wire-kpi-k {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-bottom: var(--space-1);
+    }
+    .wire-kpi-v {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .wire-kpi-v.is-accent { color: var(--accent-text); }
+    .wire-bars {
+      flex: 1;
+      min-height: 92px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: var(--space-4);
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-2);
+    }
+    .wire-bar {
+      flex: 1;
+      background: var(--border-strong);
+      border-radius: 2px 2px 0 0;
+    }
+    .wire-bar.is-accent { background: var(--accent); }
+    .wire-rows {
+      display: grid;
+      gap: var(--space-2);
+    }
+    .wire-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-3);
+      align-items: center;
+      padding: var(--space-2) var(--space-3);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+    }
+    .wire-row-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink);
+    }
+    .wire-slider-list { display: grid; gap: var(--space-3); }
+    .wire-slider-item { display: grid; gap: 6px; font-size: 0.76rem; color: var(--ink-secondary); }
+    .wire-slider-head { display: flex; justify-content: space-between; font-family: var(--font-mono); }
+    .wire-track {
+      position: relative;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border);
+    }
+    .wire-track-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+    .wire-track-thumb {
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      transform: translate(-50%, -50%);
+    }
+    .wire-alert {
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+    .wire-caption {
+      margin-top: var(--space-3);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    /* Bandeau de faits métier */
+    .facts-strip {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .fact-item {
+      padding: var(--space-6) var(--space-4);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .fact-item:nth-child(2n) { border-right: 0; }
+    .fact-item:nth-last-child(-n+2) { border-bottom: 0; }
+    .fact-value {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .fact-label {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* =====================================================================
+       SECTIONS & RYTHME VERTICAL
+       ===================================================================== */
+    .band {
+      padding: var(--space-16) 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .band-surface { background: var(--surface); }
+
+    /* =====================================================================
+       GALERIE INTERACTIVE À ONGLETS (Vraies captures d'écran)
+       ===================================================================== */
+    .tablist {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: var(--space-2);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: var(--space-8);
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 48px;
+      padding: var(--space-3) var(--space-4);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+    .tab-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+      align-items: center;
+    }
+    .tab-panel[hidden] { display: none; }
+    .panel-copy h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: var(--space-3);
+    }
+    .panel-copy p {
+      color: var(--ink-secondary);
+      max-width: 54ch;
+      margin-bottom: var(--space-5);
+    }
+    .detail-list {
+      display: grid;
+      gap: var(--space-3);
+    }
+    .detail-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+    .detail-list svg {
+      color: var(--accent-text);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       CAPACITÉS — GRILLE ÉDITORIALE ASYMÉTRIQUE (zéro 4 cartes clones)
+       ===================================================================== */
+    .modules-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .module-cell {
+      padding: var(--space-8) var(--space-6);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .module-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .module-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .module-code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+    .module-cell h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .module-cell p {
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+    }
+    .module-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: auto;
+      padding-top: var(--space-3);
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px var(--space-2);
+    }
+
+    /* =====================================================================
+       COMPARAISON PME vs CABINET COMPTABLE + CONTACT DÉMO
+       ===================================================================== */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+    .compare-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+    .compare-panel.is-cabinet {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .compare-panel-head {
+      padding-bottom: var(--space-5);
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-panel.is-cabinet .compare-panel-head {
+      border-bottom-color: var(--accent-border);
+    }
+    .compare-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: var(--space-2);
+    }
+    .compare-panel.is-cabinet .compare-kicker { color: var(--accent-text); }
+    .compare-panel h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .compare-panel-head p {
+      margin-top: var(--space-2);
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      max-width: 52ch;
+    }
+    .compare-foot {
+      margin-top: auto;
+      padding-top: var(--space-4);
+    }
+
+    /* =====================================================================
+       ARCHITECTURE OFFLINE-FIRST (surface mate contrastée)
+       ===================================================================== */
+    .offline-panel {
+      background: var(--surface-contrast);
+      color: var(--text-on-contrast);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-10) var(--space-6);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+    .offline-panel .eyebrow { color: #34D399; }
+    .offline-panel h2 {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text-on-contrast);
+      max-width: 20ch;
+    }
+    .offline-panel p {
+      margin-top: var(--space-4);
+      color: var(--muted-on-contrast);
+      max-width: 56ch;
+    }
+    .offline-list {
+      display: grid;
+      gap: var(--space-4);
+    }
+    .offline-item {
+      padding-top: var(--space-4);
+      border-top: 1px solid #1F2937;
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: var(--space-3);
+      align-items: start;
+    }
+    .offline-item:first-child { padding-top: 0; border-top: 0; }
+    .offline-item svg { color: #34D399; margin-top: 2px; }
+    .offline-item strong { display: block; font-size: 0.96rem; color: var(--text-on-contrast); margin-bottom: 2px; }
+    .offline-item span { font-size: 0.9rem; color: var(--muted-on-contrast); }
+
+    /* =====================================================================
+       TARIFS (caché par défaut via SHOW_PRICING = false)
+       ===================================================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+    .price-card.featured {
+      border-color: var(--accent);
+      border-width: 2px;
+    }
+    .price-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+    .price-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 4px;
+      padding: 2px var(--space-2);
+    }
+    .price-tag {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-2);
+    }
+    .price-tag span {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+    .price-card .btn { width: 100%; margin-top: auto; }
+
+    /* =====================================================================
+       TÉLÉCHARGEMENT (synchronisé avec version.json + détection OS)
+       ===================================================================== */
+    .release-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      padding: var(--space-5) var(--space-6);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-8);
+    }
+    .release-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2) var(--space-4);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .release-notes {
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      max-width: 72ch;
+    }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+    .dl-card.is-recommended {
+      border-color: var(--accent);
+    }
+    .dl-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .dl-card-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .dl-card h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; }
+    .dl-card p { font-size: 0.94rem; color: var(--ink-secondary); max-width: 50ch; }
+    .dl-recommended-label {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 4px;
+      padding: 2px var(--space-2);
+      white-space: nowrap;
+    }
+    .dl-card.is-recommended .dl-recommended-label { display: inline-flex; }
+    .dl-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .dl-actions .btn { width: 100%; }
+    .dl-portable-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .dl-note {
+      margin-top: auto;
+      padding: var(--space-3) var(--space-4);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+    .dl-note strong { color: var(--ink); }
+
+    /* =====================================================================
+       FAQ (accordéons <details> natifs accessibles)
+       ===================================================================== */
+    .faq-list {
+      border-top: 1px solid var(--border);
+      max-width: 820px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      min-height: 58px;
+      padding: var(--space-4) 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary svg {
+      flex-shrink: 0;
+      color: var(--ink-muted);
+      transition: transform 150ms ease, color 150ms ease;
+    }
+    .faq-item[open] summary svg {
+      transform: rotate(45deg);
+      color: var(--accent-text);
+    }
+    .faq-answer {
+      padding: 0 0 var(--space-5);
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      max-width: 65ch;
+      line-height: 1.65;
+    }
+
+    /* =====================================================================
+       FOOTER
+       ===================================================================== */
+    .site-footer {
+      padding: var(--space-12) 0 var(--space-10);
+      background: var(--bg);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+      padding-bottom: var(--space-8);
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-desc {
+      margin-top: var(--space-3);
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      max-width: 44ch;
+    }
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+    .footer-col h4 {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: var(--space-3);
+    }
+    .footer-col ul { display: grid; gap: var(--space-2); }
+    .footer-col a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      transition: color 150ms ease;
+    }
+    .footer-col a:hover { color: var(--accent-text); }
+    .footer-bottom {
+      padding-top: var(--space-6);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-3);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (min-width: 680px) {
+      .container { padding: 0 var(--space-8); }
+      .facts-grid { grid-template-columns: repeat(4, 1fr); }
+      .fact-item { border-bottom: 0; }
+      .fact-item:nth-child(2n) { border-right: 1px solid var(--border); }
+      .fact-item:last-child { border-right: 0; }
+      .dl-grid { grid-template-columns: repeat(2, 1fr); }
+      .compare-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+      .modules-layout { grid-template-columns: repeat(2, 1fr); }
+      .module-cell { border-right: 1px solid var(--border); }
+      .module-cell:nth-child(2n) { border-right: 0; }
+      .module-cell.is-wide { grid-column: 1 / -1; border-right: 0; }
+      .module-cell:last-child { border-bottom: 0; }
+      .release-box {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+      .footer-grid {
+        grid-template-columns: 1.2fr 1fr;
+        align-items: start;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .nav-desktop { display: flex; }
+      .nav-mobile-cta, .menu-btn, .mobile-drawer { display: none !important; }
+      .hero { padding: var(--space-20) 0 var(--space-24); }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+        gap: var(--space-12);
+      }
+      .band { padding: var(--space-24) 0; }
+      .section-head-split {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      }
+      .tab-panel {
+        grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+        gap: var(--space-10);
+      }
+      .modules-layout {
+        grid-template-columns: repeat(12, 1fr);
+      }
+      .module-cell.span-7 { grid-column: span 7; border-right: 1px solid var(--border); }
+      .module-cell.span-5 { grid-column: span 5; border-right: 0; }
+      .module-cell.span-4 { grid-column: span 4; border-right: 1px solid var(--border); border-bottom: 0; }
+      .module-cell.span-4:last-child { border-right: 0; }
+      .module-cell.span-6 { grid-column: span 6; border-right: 1px solid var(--border); }
+      .module-cell.span-6.is-edge { border-right: 0; }
+      .offline-panel {
+        padding: var(--space-16) var(--space-12);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-12);
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .band { padding: var(--space-28) 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
 
-  <!-- Navigation -->
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="M9 12l2 2 4-4"/>
-          </svg>
-        </div>
-        <span>Compta Clair</span>
+  <!-- =====================================================================
+       EN-TÊTE & NAVIGATION (Opaque, accessible mobile + desktop)
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#haut" class="brand" aria-label="Compta Clair — Accueil">
+        <span class="brand-mark" id="brand-mark">
+          <img src="assets/logo.png" alt="" width="32" height="32" />
+          <span class="brand-mark-fallback" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 7.5A6.5 6.5 0 1 0 16 16.5" />
+              <path d="M9 12.5l2.5 2.5L19 7.5" />
+              <path d="M15.5 7.5H19V11" />
+            </svg>
+          </span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Compta Clair</span>
+          <span class="brand-sub">Offline-First · TN</span>
+        </span>
       </a>
-      <nav class="nav-links">
-        <a href="#fonctionnalites">Fonctionnalités</a>
-        <a href="#securite">100 % Hors ligne</a>
-        <!-- Lien Tarifs caché automatiquement tant que SHOW_PRICING = false -->
-        <a href="#tarifs" class="js-pricing-block pricing-hidden">Tarifs</a>
-        <a href="#telecharger" class="nav-cta">Télécharger</a>
+
+      <nav class="nav-desktop" aria-label="Navigation principale">
+        <a href="#apercu" class="nav-link">Aperçu</a>
+        <a href="#modules" class="nav-link">Modules</a>
+        <a href="#profils" class="nav-link">PME &amp; Cabinets</a>
+        <a href="#tarifs" class="nav-link js-pricing-block pricing-hidden">Tarifs</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#telecharger" class="btn btn-primary btn-compact">Télécharger</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#telecharger" class="btn btn-primary nav-mobile-cta">Télécharger</a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Activer le mode sombre" aria-pressed="false">
+          <svg class="icon-md theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-md theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn menu-btn" id="mobile-menu-btn" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon-md menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="icon-md menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Navigation mobile">
+        <ul class="mobile-drawer-links">
+          <li><a href="#apercu">Aperçu du logiciel</a></li>
+          <li><a href="#modules">Modules &amp; capacités</a></li>
+          <li><a href="#profils">PME vs Cabinets</a></li>
+          <li><a href="#hors-ligne">Architecture hors ligne</a></li>
+          <li class="js-pricing-block pricing-hidden"><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#faq">Questions fréquentes</a></li>
+          <li><a href="#telecharger">Télécharger Windows / Android</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container">
-      <div class="badge">
-        <span>●</span>
-        <span id="app-version-badge">Version 2.5.0 — Gratuit & 100 % Hors ligne</span>
-      </div>
-      <h1>Pilotez la trésorerie, la BI et la fiscalité de vos PME avec clarté</h1>
-      <p>
-        <strong>Compta Clair</strong> (anciennement Cashflow Guard) réunit votre Hub Tableau de bord BI à 4 onglets,
-        votre Simulateur Stress-Test avancé, votre module fiscal tunisien (Jibaya, TVA, RS) et votre suivi de chèques et traites
-        dans une application rapide, autonome et totalement privée.
-      </p>
-      <div class="btn-group">
-        <a class="btn btn-win js-dl-win" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Setup.exe">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
-          Télécharger pour Windows (.exe)
-        </a>
-        <a class="btn btn-and js-dl-and" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard.apk">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341a.999.999 0 1 1-1.998 0 .999.999 0 0 1 1.998 0zm-9.048 0a.999.999 0 1 1-1.998 0 .999.999 0 0 1 1.998 0zM17.9 9.2l1.6-2.7a.5.5 0 1 0-.86-.5l-1.66 2.8A9.8 9.8 0 0 0 12 7.5c-1.82 0-3.52.47-4.98 1.3L5.36 6a.5.5 0 1 0-.86.5L6.1 9.2C3.56 10.7 2 13.3 2 16.5V18h20v-1.5c0-3.2-1.56-5.8-4.1-7.3z"/></svg>
-          Télécharger pour Android (.apk)
-        </a>
-      </div>
-      <p class="hero-meta">Modes Clair & Sombre natifs • Expérience Cabinet-first • Aucune création de compte requise</p>
-    </div>
-  </section>
-
-  <!-- Fonctionnalités -->
-  <section id="fonctionnalites">
-    <div class="container">
-      <div class="section-header">
-        <h2>Un cockpit complet pour sécuriser chaque décision financière</h2>
-        <p>Pensé pour les cabinets comptables, dirigeants de PME et responsables financiers qui recherchent précision et rapidité.</p>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <div class="card-icon">📊</div>
-          <h3>Hub Tableau de bord BI (4 onglets)</h3>
-          <p>Filtrage croisé style Power BI (périodes, flux, catégories, Top 5 Tiers), Trésorerie détaillée, Analyse financière (ratios, Altman) et Simulateur dans une interface Clair/Sombre.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🎛️</div>
-          <h3>Simulateur Stress-Test avancé</h3>
-          <p>6 curseurs symétriques calibrés, scénarios en 1 clic (Tension BFR, Cash-First), synthèse Avant → Après, détection du point de rupture et export PDF Stress-Test.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🏛️</div>
-          <h3>Module Fiscal Tunisien & Cabinet</h3>
-          <p>Déclaration mensuelle prête pour Jibaya (TVA, RS, TCL, TFP, FOPROLOS, Timbre), certificats RS en PDF, acomptes, alertes J-5, simulateur CDPF et marque blanche Cabinet.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🧾</div>
-          <h3>Chèques, Traites & Exports</h3>
-          <p>Suivez votre portefeuille d'effets de commerce (échéances, remises, impayés), exportez vos rapports (PDF, CSV, JSON) et profitez des mises à jour fluides sur Windows & Android.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sécurité / Offline -->
-  <section id="securite">
-    <div class="container">
-      <div class="offline-box">
+  <main id="contenu-principal">
+    <!-- ===================================================================
+         ÉTAPE 1 : HERO ASYMÉTRIQUE (Valeur + Aperçu réel du produit)
+         =================================================================== -->
+    <section class="hero" id="haut">
+      <div class="container hero-grid">
         <div>
-          <h2>Vos données financières restent chez vous. Point final.</h2>
-          <p>
-            Contrairement aux plateformes Cloud, <strong>Compta Clair</strong> fonctionne selon une architecture <strong>100 % hors ligne (Offline-First)</strong>.
-            Vos chiffres d'affaires, dossiers clients, chèques et soldes bancaires ne quittent jamais votre PC ou votre smartphone.
+          <div class="hero-meta-line">
+            <span class="version-tag" id="hero-version-tag">v2.5.0</span>
+            <span id="hero-release-date">20 décembre 2026</span>
+            <span id="hero-price-note">Gratuit · Sans compte</span>
+          </div>
+
+          <h1>La trésorerie et la fiscalité tunisienne, sur votre poste.</h1>
+
+          <p class="hero-lead">
+            <strong>Compta Clair</strong> (anciennement Cashflow Guard) est un logiciel de bureau et mobile
+            100 % hors ligne pour les PME et cabinets comptables en Tunisie : Hub BI à 4 onglets,
+            simulateur Stress-Test, déclarations Jibaya, portefeuille chèques/traites et paie CNSS.
+          </p>
+
+          <div class="hero-actions">
+            <a id="hero-primary-cta" class="btn btn-primary js-dl-win" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Setup.exe">
+              <svg id="hero-primary-icon-win" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+              <span id="hero-primary-label">Télécharger pour Windows (.exe)</span>
+            </a>
+            <a id="hero-secondary-cta" class="btn-ghost-link js-dl-and" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard.apk">
+              <span id="hero-secondary-label">Aussi disponible sur Android (.apk)</span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14m-5-5l5 5-5 5" />
+              </svg>
+            </a>
+          </div>
+
+          <p class="hero-os-note" id="hero-os-note">Windows 10/11 (64-bit) · Version Portable disponible · APK Android signé</p>
+
+          <div class="hero-reassurance">
+            <span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+              Données locales uniquement
+            </span>
+            <span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+              Modes Clair &amp; Sombre natifs
+            </span>
+            <span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+              Sauvegarde JSON &amp; export PDF/CSV
+            </span>
+          </div>
+        </div>
+
+        <figure>
+          <div class="app-frame">
+            <div class="app-frame-bar">
+              <span class="app-frame-title">Compta Clair — Pilotage BI</span>
+              <span class="app-frame-status">Hors ligne</span>
+            </div>
+            <div class="screen-slot" data-screen-slot>
+              <img src="assets/screen-bi.webp" alt="Aperçu du Hub Tableau de bord BI de Compta Clair avec filtrage croisé par période et catégorie" width="1280" height="800" loading="eager" fetchpriority="high" decoding="async" />
+              <div class="screen-fallback" aria-label="Schéma d'interface du Pilotage BI">
+                <div class="wire-top">
+                  <span class="wire-label">Schéma d'interface · Pilotage BI</span>
+                  <span class="wire-pill">4 onglets</span>
+                </div>
+                <div class="wire-kpis">
+                  <div class="wire-kpi">
+                    <div class="wire-kpi-k">Cash réel</div>
+                    <div class="wire-kpi-v is-accent">Disponible</div>
+                  </div>
+                  <div class="wire-kpi">
+                    <div class="wire-kpi-k">Fiscal &amp; social</div>
+                    <div class="wire-kpi-v">Provisionné</div>
+                  </div>
+                  <div class="wire-kpi">
+                    <div class="wire-kpi-k">Effets</div>
+                    <div class="wire-kpi-v">Échéancier</div>
+                  </div>
+                </div>
+                <div class="wire-bars" aria-hidden="true">
+                  <span class="wire-bar" style="height: 44%"></span>
+                  <span class="wire-bar is-accent" style="height: 68%"></span>
+                  <span class="wire-bar" style="height: 52%"></span>
+                  <span class="wire-bar is-accent" style="height: 82%"></span>
+                  <span class="wire-bar" style="height: 40%"></span>
+                  <span class="wire-bar is-accent" style="height: 76%"></span>
+                  <span class="wire-bar" style="height: 58%"></span>
+                  <span class="wire-bar is-accent" style="height: 92%"></span>
+                </div>
+                <div class="wire-rows">
+                  <div class="wire-row">
+                    <span>Filtrage croisé : période, flux, catégories</span>
+                    <span class="wire-row-tag">Top 5 tiers</span>
+                  </div>
+                  <div class="wire-row">
+                    <span>Drill-down synchronisé vers les écritures</span>
+                    <span class="wire-row-tag">TND / 3 déc.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="wire-caption">
+            <span>Hub unifié : Pilotage BI, Trésorerie, Analyse et Simulateur.</span>
+            <span class="mono">Windows · Android</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Bandeau de repères factuels -->
+    <div class="facts-strip" aria-label="Repères techniques">
+      <div class="container facts-grid">
+        <div class="fact-item">
+          <div class="fact-value">100 % local</div>
+          <div class="fact-label">Aucun serveur tiers, aucune télémétrie financière</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-value">4 onglets BI</div>
+          <div class="fact-label">Filtrage croisé, Trésorerie, Analyse &amp; Simulateur</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-value">Jibaya &amp; CDPF</div>
+          <div class="fact-label">TVA, RS, TCL, TFP, FOPROLOS, timbre &amp; CNSS</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-value">Win + Android</div>
+          <div class="fact-label">Setup/Portable 64-bit et APK signé</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         ÉTAPE 2A : GALERIE INTERACTIVE À ONGLETS (Vraies captures WebP)
+         =================================================================== -->
+    <section class="band" id="apercu" aria-labelledby="apercu-title">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <p class="eyebrow">01 · Aperçu produit</p>
+            <h2 class="section-title" id="apercu-title">Inspectez chaque vue avant d'installer.</h2>
+          </div>
+          <p class="section-lead">
+            Quatre espaces métier conçus pour lire une situation de trésorerie en quelques secondes,
+            préparer une échéance fiscale et défendre une hypothèse devant un dirigeant ou un banquier.
           </p>
         </div>
-        <ul class="check-list">
-          <li><span class="check-dot">✓</span> Fonctionne sans connexion Internet au cabinet comme en déplacement</li>
-          <li><span class="check-dot">✓</span> Confidentialité totale : zéro serveur tiers, zéro fuite de données</li>
-          <li><span class="check-dot">✓</span> Sauvegarde et restauration locale de votre base à tout moment</li>
-          <li><span class="check-dot">✓</span> Démarrage instantané sur Windows et Android</li>
-        </ul>
+
+        <div class="tablist" role="tablist" aria-label="Captures d'écran de Compta Clair">
+          <button type="button" role="tab" class="tab-btn" id="tab-bi" aria-selected="true" aria-controls="panel-bi" tabindex="0">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M20 20H2" /></svg>
+            Pilotage BI
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-stress" aria-selected="false" aria-controls="panel-stress" tabindex="-1">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /><circle cx="9" cy="6" r="2" fill="var(--bg)" /><circle cx="15" cy="12" r="2" fill="var(--bg)" /><circle cx="7" cy="18" r="2" fill="var(--bg)" /></svg>
+            Simulateur Stress-Test
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-jibaya" aria-selected="false" aria-controls="panel-jibaya" tabindex="-1">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V10m4 10V10m4 10V10m4 10V10M3 10l9-6 9 6" /></svg>
+            Fiscalité Jibaya
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-mobile" aria-selected="false" aria-controls="panel-mobile" tabindex="-1">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></svg>
+            Mobile Android
+          </button>
+        </div>
+
+        <!-- Onglet 1 : Pilotage BI -->
+        <div role="tabpanel" id="panel-bi" class="tab-panel" aria-labelledby="tab-bi">
+          <div class="panel-copy">
+            <h3>Hub Tableau de bord BI à 4 onglets</h3>
+            <p>
+              Cliquez sur un mois, une catégorie ou un tiers : tous les graphiques et le journal
+              d'écritures se recalculent instantanément sans quitter l'écran.
+            </p>
+            <ul class="detail-list">
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Filtrage croisé par période, sens de flux et catégorie (dont poste unifié <span class="mono">FISCAL &amp; SOCIAL</span>).</span>
+              </li>
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Distinction nette entre trésorerie disponible et provisions fiscales réservées.</span>
+              </li>
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Accès direct aux onglets Trésorerie détaillée, Analyse financière (ratios, Altman) et Simulateur.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="app-frame">
+            <div class="app-frame-bar">
+              <span class="app-frame-title">Compta Clair — /?tab=bi</span>
+              <span class="app-frame-status">Clair / Sombre</span>
+            </div>
+            <div class="screen-slot" data-screen-slot>
+              <img src="assets/screen-bi.webp" alt="Vue détaillée du tableau de bord Pilotage BI de Compta Clair" width="1280" height="800" loading="lazy" decoding="async" />
+              <div class="screen-fallback" aria-label="Schéma d'interface du tableau de bord BI">
+                <div class="wire-top">
+                  <span class="wire-label">Schéma d'interface · Pilotage BI</span>
+                  <span class="wire-pill">Cross-filter</span>
+                </div>
+                <div class="wire-kpis">
+                  <div class="wire-kpi"><div class="wire-kpi-k">Encaissements</div><div class="wire-kpi-v is-accent">Flux +</div></div>
+                  <div class="wire-kpi"><div class="wire-kpi-k">Décaissements</div><div class="wire-kpi-v">Flux -</div></div>
+                  <div class="wire-kpi"><div class="wire-kpi-k">Fiscal &amp; social</div><div class="wire-kpi-v">Unifié</div></div>
+                </div>
+                <div class="wire-bars" aria-hidden="true">
+                  <span class="wire-bar" style="height: 36%"></span>
+                  <span class="wire-bar is-accent" style="height: 70%"></span>
+                  <span class="wire-bar" style="height: 48%"></span>
+                  <span class="wire-bar is-accent" style="height: 62%"></span>
+                  <span class="wire-bar" style="height: 44%"></span>
+                  <span class="wire-bar is-accent" style="height: 88%"></span>
+                </div>
+                <div class="wire-row">
+                  <span>Donut sémantique + Top 5 tiers + drill-down filtré</span>
+                  <span class="wire-row-tag">Instant</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Onglet 2 : Stress-Test -->
+        <div role="tabpanel" id="panel-stress" class="tab-panel" aria-labelledby="tab-stress" hidden>
+          <div class="panel-copy">
+            <h3>Simulateur Stress-Test avancé</h3>
+            <p>
+              Testez un retard client, une hausse d'achats ou une commande exceptionnelle sur
+              6 curseurs symétriques calibrés, puis exportez un rapport PDF clair au nom de votre cabinet.
+            </p>
+            <ul class="detail-list">
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>6 leviers centrés à <span class="mono">0 %</span> (charges <span class="mono">-30 / +30 %</span>, ventes <span class="mono">-40 / +40 %</span>, délais clients, déstockage).</span>
+              </li>
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Scénarios rapides en 1 clic, détection automatique du point de rupture et épinglage A vs B.</span>
+              </li>
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Synthèse Avant / Après et export PDF marque blanche (logo et coordonnées Cabinet).</span>
+              </li>
+            </ul>
+          </div>
+          <div class="app-frame">
+            <div class="app-frame-bar">
+              <span class="app-frame-title">Compta Clair — /?tab=simulateur</span>
+              <span class="app-frame-status">Export PDF</span>
+            </div>
+            <div class="screen-slot" data-screen-slot>
+              <img src="assets/screen-stress.webp" alt="Simulateur Stress-Test avancé avec 6 curseurs symétriques et point de rupture" width="1280" height="800" loading="lazy" decoding="async" />
+              <div class="screen-fallback" aria-label="Schéma d'interface du simulateur Stress-Test">
+                <div class="wire-top">
+                  <span class="wire-label">Schéma d'interface · Stress-Test</span>
+                  <span class="wire-pill">A vs B épinglé</span>
+                </div>
+                <div class="wire-slider-list">
+                  <div class="wire-slider-item">
+                    <div class="wire-slider-head"><span>Variation ventes</span><span>-40 % / +40 %</span></div>
+                    <div class="wire-track"><span class="wire-track-fill" style="left: 34%; width: 16%"></span><span class="wire-track-thumb" style="left: 34%"></span></div>
+                  </div>
+                  <div class="wire-slider-item">
+                    <div class="wire-slider-head"><span>Charges &amp; achats</span><span>-30 % / +30 %</span></div>
+                    <div class="wire-track"><span class="wire-track-fill" style="left: 50%; width: 18%"></span><span class="wire-track-thumb" style="left: 68%"></span></div>
+                  </div>
+                  <div class="wire-slider-item">
+                    <div class="wire-slider-head"><span>Délai client principal</span><span>0 / +60 j</span></div>
+                    <div class="wire-track"><span class="wire-track-fill" style="left: 0%; width: 42%"></span><span class="wire-track-thumb" style="left: 42%"></span></div>
+                  </div>
+                </div>
+                <div class="wire-alert">Détection automatique du point de rupture + recommandations</div>
+                <div class="wire-row">
+                  <span>Synthèse Avant → Après &amp; comparaison épinglée</span>
+                  <span class="wire-row-tag">PDF A4</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Onglet 3 : Fiscalité Jibaya -->
+        <div role="tabpanel" id="panel-jibaya" class="tab-panel" aria-labelledby="tab-jibaya" hidden>
+          <div class="panel-copy">
+            <h3>Module Fiscal Tunisien prêt pour Jibaya</h3>
+            <p>
+              Centralisez la préparation mensuelle et trimestrielle en conformité avec les échéances
+              tunisiennes, sans ressaisie dispersée dans des tableurs fragiles.
+            </p>
+            <ul class="detail-list">
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span><span class="mono">TVA</span> (Immobilisations / ABS + report de crédit), <span class="mono">RS</span> avec certificats PDF A4, <span class="mono">TCL</span>, <span class="mono">TFP</span>, <span class="mono">FOPROLOS</span> et timbre.</span>
+              </li>
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Calendrier fiscal et alertes <span class="mono">J-5</span> (PP le 15, PM le 28, CNSS trimestrielle, acomptes et IS le 25 mars).</span>
+              </li>
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Simulateur de pénalités de retard aligné sur le <span class="mono">CDPF</span> (Art. 81 &amp; 82).</span>
+              </li>
+            </ul>
+          </div>
+          <div class="app-frame">
+            <div class="app-frame-bar">
+              <span class="app-frame-title">Compta Clair — /taxes (Jibaya)</span>
+              <span class="app-frame-status">Alertes J-5</span>
+            </div>
+            <div class="screen-slot" data-screen-slot>
+              <img src="assets/screen-jibaya.webp" alt="Module fiscal tunisien prêt pour Jibaya : TVA, RS, TCL, TFP, FOPROLOS et pénalités CDPF" width="1280" height="800" loading="lazy" decoding="async" />
+              <div class="screen-fallback" aria-label="Schéma d'interface du module fiscal Jibaya">
+                <div class="wire-top">
+                  <span class="wire-label">Schéma d'interface · Feuille fiscale</span>
+                  <span class="wire-pill">Jibaya</span>
+                </div>
+                <div class="wire-rows">
+                  <div class="wire-row"><span>TVA collectée / déductible / report crédit</span><span class="wire-row-tag">Mensuel</span></div>
+                  <div class="wire-row"><span>Retenue à la Source (RS) + certificat PDF</span><span class="wire-row-tag">A4</span></div>
+                  <div class="wire-row"><span>TCL · TFP · FOPROLOS · Droit de timbre</span><span class="wire-row-tag">Calculé</span></div>
+                  <div class="wire-row"><span>Acomptes provisionnels (juin, sept., déc.)</span><span class="wire-row-tag">Injectés</span></div>
+                  <div class="wire-row"><span>Pénalités de retard CDPF (Art. 81 &amp; 82)</span><span class="wire-row-tag">Simulé</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Onglet 4 : Mobile Android -->
+        <div role="tabpanel" id="panel-mobile" class="tab-panel" aria-labelledby="tab-mobile" hidden>
+          <div class="panel-copy">
+            <h3>Suivi mobile natif sur Android</h3>
+            <p>
+              Gardez une vision claire des soldes, échéances chèques/traites et alertes fiscales
+              en déplacement, sans réseau ni serveur distant.
+            </p>
+            <ul class="detail-list">
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Navigation tactile 4+1 pensée pour les petits écrans et cartes lisibles au pouce.</span>
+              </li>
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Partage rapide de rapports PDF/CSV et sauvegarde locale vers votre téléphone.</span>
+              </li>
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>APK signé léger, identique fonctionnellement à la version Windows.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="phone-frame">
+            <div class="app-frame-bar">
+              <span class="app-frame-title">Android APK</span>
+              <span class="app-frame-status">Hors ligne</span>
+            </div>
+            <div class="phone-slot" data-screen-slot>
+              <img src="assets/screen-mobile.webp" alt="Application mobile Android Compta Clair pour suivre la trésorerie hors ligne" width="420" height="860" loading="lazy" decoding="async" />
+              <div class="screen-fallback" aria-label="Schéma d'interface mobile Android">
+                <div class="wire-top">
+                  <span class="wire-label">Mobile</span>
+                  <span class="wire-pill">APK signé</span>
+                </div>
+                <div class="wire-kpi">
+                  <div class="wire-kpi-k">Trésorerie disponible</div>
+                  <div class="wire-kpi-v is-accent">Vue temps réel</div>
+                </div>
+                <div class="wire-rows">
+                  <div class="wire-row"><span>Échéance PP / PM</span><span class="wire-row-tag">J-5</span></div>
+                  <div class="wire-row"><span>Chèque à remettre</span><span class="wire-row-tag">À venir</span></div>
+                  <div class="wire-row"><span>Dossier client</span><span class="wire-row-tag">Local</span></div>
+                </div>
+                <div class="wire-bars" style="min-height: 110px" aria-hidden="true">
+                  <span class="wire-bar" style="height: 46%"></span>
+                  <span class="wire-bar is-accent" style="height: 72%"></span>
+                  <span class="wire-bar" style="height: 55%"></span>
+                  <span class="wire-bar is-accent" style="height: 86%"></span>
+                </div>
+                <div class="wire-row">
+                  <span>Clair / Sombre · Navigation 4+1</span>
+                  <span class="wire-row-tag">Tactile</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ===================================================================
+         ÉTAPE 2B : MODULES (Grille éditoriale asymétrique, zéro emoji)
+         =================================================================== -->
+    <section class="band band-surface" id="modules" aria-labelledby="modules-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">02 · Périmètre fonctionnel</p>
+          <h2 class="section-title" id="modules-title">Six modules métier et exports sur une même base locale.</h2>
+          <p class="section-lead">
+            Chaque opération saisie met à jour les projections de trésorerie, les soldes tiers,
+            la feuille fiscale et les alertes d'échéance.
+          </p>
+        </div>
+
+        <div class="modules-layout">
+          <article class="module-cell span-7">
+            <div class="module-head">
+              <span class="module-icon" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M20 20H2" /></svg>
+              </span>
+              <span class="module-code">MOD-01</span>
+            </div>
+            <h3>Pilotage BI &amp; trésorerie réelle</h3>
+            <p>
+              Suivez la trésorerie sur 13 semaines ou 12 mois, distinguez le cash réellement disponible
+              des provisions fiscales réservées et croisez instantanément vos données par période,
+              flux, catégorie ou tiers.
+            </p>
+            <div class="module-tags">
+              <span class="tag">Filtrage croisé</span>
+              <span class="tag">Ratios &amp; Altman</span>
+              <span class="tag">Balance âgée</span>
+            </div>
+          </article>
+
+          <article class="module-cell span-5">
+            <div class="module-head">
+              <span class="module-icon" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16" /><circle cx="9" cy="6" r="2" fill="var(--bg)" /><circle cx="15" cy="12" r="2" fill="var(--bg)" /><circle cx="7" cy="18" r="2" fill="var(--bg)" /></svg>
+              </span>
+              <span class="module-code">MOD-02</span>
+            </div>
+            <h3>Simulateur Stress-Test</h3>
+            <p>
+              Anticipez les tensions de BFR avec 6 curseurs calibrés, presets en 1 clic, point de
+              rupture détecté automatiquement et export PDF marque blanche pour vos comités.
+            </p>
+            <div class="module-tags">
+              <span class="tag">A vs B épinglé</span>
+              <span class="tag">PDF Cabinet</span>
+            </div>
+          </article>
+
+          <article class="module-cell span-6">
+            <div class="module-head">
+              <span class="module-icon" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10m4 10V10m4 10V10m4 10V10M3 10l9-6 9 6" /></svg>
+              </span>
+              <span class="module-code">MOD-03</span>
+            </div>
+            <h3>Fiscalité tunisienne (Jibaya &amp; CDPF)</h3>
+            <p>
+              Déclaration mensuelle TVA (ABS / Immobilisations et report de crédit), retenue à la source
+              avec certificats A4, TCL, TFP, FOPROLOS, timbre, acomptes et calcul des pénalités CDPF.
+            </p>
+            <div class="module-tags">
+              <span class="tag">TVA &amp; RS</span>
+              <span class="tag">Alertes J-5</span>
+              <span class="tag">CDPF Art. 81/82</span>
+            </div>
+          </article>
+
+          <article class="module-cell span-6 is-edge">
+            <div class="module-head">
+              <span class="module-icon" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M7 15h4" /></svg>
+              </span>
+              <span class="module-code">MOD-04</span>
+            </div>
+            <h3>Chèques, traites &amp; rapprochement</h3>
+            <p>
+              Pilotez votre portefeuille d'effets de commerce (échéances, remises, impayés),
+              rapprochez vos relevés bancaires et suivez les relances clients et fournisseurs.
+            </p>
+            <div class="module-tags">
+              <span class="tag">Échéancier</span>
+              <span class="tag">Rapprochement</span>
+              <span class="tag">Tiers</span>
+            </div>
+          </article>
+
+          <article class="module-cell span-4">
+            <div class="module-head">
+              <span class="module-icon" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="3" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a3 3 0 0 1 0 5.75" /></svg>
+              </span>
+              <span class="module-code">MOD-05</span>
+            </div>
+            <h3>Paie CNSS</h3>
+            <p>
+              Gestion du personnel, bulletins de paie et calcul des cotisations CNSS intégrés au
+              calendrier des charges sociales.
+            </p>
+          </article>
+
+          <article class="module-cell span-4">
+            <div class="module-head">
+              <span class="module-icon" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13h8M8 17h5" /></svg>
+              </span>
+              <span class="module-code">MOD-06</span>
+            </div>
+            <h3>OCR, TEIF &amp; imports locaux</h3>
+            <p>
+              Extraction locale de factures, fichiers TEIF, certificats RS PDF et relevés CSV/XLSX
+              sans envoi vers un service cloud.
+            </p>
+          </article>
+
+          <article class="module-cell span-4">
+            <div class="module-head">
+              <span class="module-icon" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+              </span>
+              <span class="module-code">EXPORTS</span>
+            </div>
+            <h3>PDF, CSV &amp; sauvegarde JSON</h3>
+            <p>
+              Dossier banquier PDF, rapport Stress-Test marque blanche, exports CSV UTF-8 et
+              sauvegarde/restauration complète en 1 clic.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ÉTAPE 2C : COMPARAISON PME vs CABINET COMPTABLE + CONTACT / DÉMO
+         =================================================================== -->
+    <section class="band" id="profils" aria-labelledby="profils-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">03 · Usages ciblés</p>
+          <h2 class="section-title" id="profils-title">Adapté aux dirigeants de PME comme aux cabinets comptables.</h2>
+          <p class="section-lead">
+            Même socle technique local, deux workflows complémentaires selon que vous pilotez
+            votre propre structure ou un portefeuille de dossiers clients.
+          </p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-panel">
+            <div class="compare-panel-head">
+              <div class="compare-kicker">PME &amp; TPE</div>
+              <h3>Pilotage direct de votre trésorerie</h3>
+              <p>Pour le dirigeant ou le DAF qui veut savoir ce qui est réellement disponible avant d'engager une dépense.</p>
+            </div>
+            <ul class="detail-list">
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Suivi quotidien du cash disponible, des chèques émis/reçus et des créances clients.</span>
+              </li>
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Anticipation automatique des échéances fiscales, acomptes et paie CNSS.</span>
+              </li>
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Simulation rapide avant commande fournisseur ou négociation bancaire.</span>
+              </li>
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Gestion simple sur Windows au bureau et sur Android en déplacement.</span>
+              </li>
+            </ul>
+            <div class="compare-foot">
+              <a href="#telecharger" class="btn btn-secondary">Installer Compta Clair</a>
+            </div>
+          </div>
+
+          <div class="compare-panel is-cabinet">
+            <div class="compare-panel-head">
+              <div class="compare-kicker">Cabinets comptables</div>
+              <h3>Multi-dossiers &amp; marque blanche</h3>
+              <p>Pour l'expert-comptable et ses collaborateurs qui préparent les déclarations et livrables clients.</p>
+            </div>
+            <ul class="detail-list">
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Onboarding Cabinet-first et bascule rapide entre plusieurs dossiers clients.</span>
+              </li>
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Dossier Banquier et rapports Stress-Test PDF signés du logo et des coordonnées du cabinet.</span>
+              </li>
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Préparation centralisée Jibaya (TVA, RS, TCL, TFP, FOPROLOS) et alertes J-5.</span>
+              </li>
+              <li>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                <span>Confidentialité stricte exigée par la profession : zéro fichier client sur un cloud tiers.</span>
+              </li>
+            </ul>
+            <div class="compare-foot">
+              <a href="mailto:contact@cashflowguard.tn?subject=D%C3%A9mo%20Cabinet%20—%20Compta%20Clair" class="btn btn-primary">
+                Demander une démo cabinet
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5l5 5-5 5" /></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ARCHITECTURE 100 % HORS LIGNE (Surface mate contrastée)
+         =================================================================== -->
+    <section class="band" id="hors-ligne" aria-labelledby="offline-title">
+      <div class="container">
+        <div class="offline-panel">
+          <div>
+            <p class="eyebrow">04 · Confidentialité</p>
+            <h2 id="offline-title">Vos écritures restent sur votre machine.</h2>
+            <p>
+              Compta Clair adopte une architecture locale <strong>Offline-First</strong>. Vos soldes
+              bancaires, dossiers clients, bulletins de paie et certificats RS ne transitent par
+              aucun serveur externe.
+            </p>
+          </div>
+          <ul class="offline-list">
+            <li class="offline-item">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+              <div>
+                <strong>Fonctionne sans connexion Internet</strong>
+                <span>Au cabinet, chez un client ou en déplacement, toutes les fonctions métier et l'OCR restent disponibles.</span>
+              </div>
+            </li>
+            <li class="offline-item">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+              <div>
+                <strong>Zéro compte, zéro serveur tiers</strong>
+                <span>Aucune inscription requise ; les seuls appels réseau concernent la vérification optionnelle de mise à jour.</span>
+              </div>
+            </li>
+            <li class="offline-item">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+              <div>
+                <strong>Sauvegarde portable JSON en 1 clic</strong>
+                <span>Archivez votre base complète sur clé USB, disque externe ou dossier interne et restaurez-la à tout moment.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION TARIFS (PRÊTE MAIS CACHÉE PAR DÉFAUT)
+         Pour l'afficher : passez SHOW_PRICING à true dans le bloc script en bas.
+         =================================================================== -->
+    <section class="band band-surface js-pricing-block pricing-hidden" id="tarifs" aria-labelledby="tarifs-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Tarifs</p>
+          <h2 class="section-title" id="tarifs-title">Licences simples, sans serveur imposé.</h2>
+          <p class="section-lead">
+            Choisissez la formule adaptée à votre structure. Activation rapide par clé personnelle.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div>
+              <h3>Découverte</h3>
+              <div class="price-tag">0 DT <span>/ essai</span></div>
+              <p style="margin-top: 8px; font-size: 0.92rem; color: var(--ink-muted);">Pour évaluer Compta Clair sur vos propres données.</p>
+            </div>
+            <ul class="detail-list">
+              <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg><span>Application Windows &amp; Android</span></li>
+              <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg><span>Mode 100 % hors ligne</span></li>
+              <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg><span>Suivi de trésorerie de base</span></li>
+            </ul>
+            <a href="#telecharger" class="btn btn-secondary">Télécharger</a>
+          </article>
+
+          <article class="price-card featured">
+            <div>
+              <div class="price-label-row">
+                <h3>Mensuel</h3>
+                <span class="price-badge">Souple</span>
+              </div>
+              <div class="price-tag">49 DT <span>/ mois</span></div>
+              <p style="margin-top: 8px; font-size: 0.92rem; color: var(--ink-muted);">Sans engagement annuel pour PME ou cabinet.</p>
+            </div>
+            <ul class="detail-list">
+              <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg><span>Accès complet Windows + Android</span></li>
+              <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg><span>Hub BI, Stress-Test, Jibaya &amp; Paie CNSS</span></li>
+              <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg><span>Mises à jour &amp; support prioritaire</span></li>
+            </ul>
+            <a href="mailto:contact@cashflowguard.tn?subject=Abonnement%20Mensuel%20Compta%20Clair" class="btn btn-primary">Demander une licence</a>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <h3>Annuel</h3>
+              <div class="price-tag">490 DT <span>/ an</span></div>
+              <p style="margin-top: 8px; font-size: 0.92rem; color: var(--ink-muted);">Deux mois offerts pour une utilisation continue.</p>
+            </div>
+            <ul class="detail-list">
+              <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg><span>Toutes les fonctionnalités du plan Mensuel</span></li>
+              <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg><span>Accompagnement au démarrage</span></li>
+              <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg><span>Mises à jour majeures incluses</span></li>
+            </ul>
+            <a href="mailto:contact@cashflowguard.tn?subject=Abonnement%20Annuel%20Compta%20Clair" class="btn btn-secondary">Demander une licence</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ÉTAPE 3 : TÉLÉCHARGEMENT SANS FRICTION (Synchro version.json)
+         =================================================================== -->
+    <section class="band band-surface" id="telecharger" aria-labelledby="dl-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">05 · Téléchargement officiel</p>
+          <h2 class="section-title" id="dl-title">Télécharger Compta Clair</h2>
+          <p class="section-lead">
+            Binaires officiels distribués via GitHub Releases, sans compte ni installateur publicitaire.
+          </p>
+        </div>
+
+        <!-- Résumé dynamique synchronisé depuis version.json -->
+        <div class="release-box" aria-live="polite">
+          <div>
+            <div class="release-meta">
+              <span class="version-tag" id="release-version-label">v2.5.0</span>
+              <span id="release-date-label">Publiée le 20 décembre 2026</span>
+              <span>GitHub Releases</span>
+            </div>
+            <p class="release-notes" id="release-notes-label" style="margin-top: 8px;">
+              Nouveautés v2.5.0 : Compta Clair — refonte UI/UX Clair &amp; Sombre, Hub Tableau de bord BI interactif (4 onglets), Simulateur Stress-Test avancé et expérience Cabinet-first.
+            </p>
+          </div>
+          <a href="https://github.com/ybensalah/cashflow-guard-releases/releases" target="_blank" rel="noopener" class="btn-ghost-link">
+            <span>Historique des versions</span>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg>
+          </a>
+        </div>
+
+        <div class="dl-grid">
+          <!-- Windows -->
+          <article class="dl-card is-recommended" id="dl-card-win">
+            <div class="dl-card-head">
+              <div class="dl-card-title">
+                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="12" rx="2" />
+                  <path d="M8 20h8M12 16v4" />
+                </svg>
+                <h3>Windows 10 / 11</h3>
+              </div>
+              <span class="dl-recommended-label">Détecté</span>
+            </div>
+            <p>Installateur 64-bit complet avec raccourcis bureau et mise à jour différentielle intégrée.</p>
+            <div class="dl-actions">
+              <a id="dl-win-btn" class="btn btn-primary js-dl-win" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Setup.exe">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+                <span>Télécharger Setup (<span class="mono" id="dl-win-ver">v2.5.0</span> .exe)</span>
+              </a>
+              <div class="dl-portable-row">
+                <span>Sans installation (clé USB) :</span>
+                <a class="btn-ghost-link js-dl-portable" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Portable.exe">
+                  <span>Version Portable (.exe)</span>
+                </a>
+              </div>
+            </div>
+            <div class="dl-note">
+              <strong>Note SmartScreen :</strong> si Windows affiche un avertissement (éditeur indépendant non encore certifié EV), cliquez sur <em>« Informations complémentaires »</em> puis <em>« Exécuter quand même »</em>.
+            </div>
+          </article>
+
+          <!-- Android -->
+          <article class="dl-card" id="dl-card-and">
+            <div class="dl-card-head">
+              <div class="dl-card-title">
+                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="7" y="2" width="10" height="20" rx="2" />
+                  <path d="M11 18h2" />
+                </svg>
+                <h3>Android</h3>
+              </div>
+              <span class="dl-recommended-label">Détecté</span>
+            </div>
+            <p>Application native légère (APK signé) pour consulter votre trésorerie, chèques et échéances fiscales hors ligne.</p>
+            <div class="dl-actions">
+              <a id="dl-and-btn" class="btn btn-secondary js-dl-and" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard.apk">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+                <span>Télécharger Android (<span class="mono" id="dl-and-ver">v2.5.0</span> .apk)</span>
+              </a>
+              <div class="dl-portable-row">
+                <span>Identifiant de package :</span>
+                <span class="mono">tn.cashflowguard.app</span>
+              </div>
+            </div>
+            <div class="dl-note">
+              <strong>Note Android :</strong> lors de l'ouverture du fichier <span class="mono">.apk</span>, autorisez <em>« Installer des applications inconnues »</em> pour votre navigateur si le téléphone le demande.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FAQ (Accordéons natifs accessibles)
+         =================================================================== -->
+    <section class="band" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">06 · Questions fréquentes</p>
+          <h2 class="section-title" id="faq-title">Avant de déployer au cabinet ou en PME.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Pourquoi Windows SmartScreen affiche-t-il un avertissement à l'installation ?</span>
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </summary>
+            <p class="faq-answer">
+              L'installeur est distribué directement depuis GitHub Releases par un éditeur indépendant sans certificat de signature payant EV.
+              Il suffit de cliquer sur « Informations complémentaires » puis « Exécuter quand même ». La version Portable fonctionne également sans installation.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Où sont stockées mes données comptables et comment les sauvegarder ?</span>
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </summary>
+            <p class="faq-answer">
+              Toutes les données restent localement sur votre ordinateur ou votre smartphone. Aucun serveur distant ne les reçoit.
+              Vous pouvez exporter une sauvegarde JSON complète depuis les paramètres de l'application pour archiver ou transférer vos dossiers.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Compta Clair est-il le successeur de Cashflow Guard ?</span>
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </summary>
+            <p class="faq-answer">
+              Oui. Depuis la version 2.5.0, Cashflow Guard s'appelle Compta Clair. Les identifiants techniques de mise à jour et les noms de fichiers d'installation
+              (Cashflow-Guard-Setup.exe, Cashflow-Guard.apk) sont conservés pour assurer une transition continue sans perte de données.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Est-il vraiment gratuit et sans création de compte ?</span>
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </summary>
+            <p class="faq-answer">
+              Oui. Vous téléchargez l'exécutable ou l'APK et démarrez immédiatement hors ligne, sans créer de compte ni renseigner de carte bancaire.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Comment transférer mes dossiers ou obtenir un accompagnement cabinet ?</span>
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </summary>
+            <p class="faq-answer">
+              Utilisez l'export/import JSON intégré pour déplacer vos dossiers d'un poste à l'autre. Pour une présentation adaptée à votre cabinet comptable,
+              écrivez directement à <a href="mailto:contact@cashflowguard.tn?subject=Contact%20Cabinet%20Compta%20Clair" class="btn-ghost-link" style="min-height: auto;">contact@cashflowguard.tn</a>.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- =====================================================================
-       SECTION TARIFS & ABONNEMENTS (PRÊTE MAIS CACHÉE PAR DÉFAUT)
-       Pour l'afficher plus tard : passez SHOW_PRICING à true dans le <script>
-       tout en bas de ce fichier.
+       PIED DE PAGE
        ===================================================================== -->
-  <section id="tarifs" class="js-pricing-block pricing-hidden">
+  <footer class="site-footer">
     <div class="container">
-      <div class="section-header">
-        <h2>Des offres simples et transparentes</h2>
-        <p>Choisissez la licence adaptée à votre entreprise ou votre cabinet. Activation rapide par clé d'accès personnelle.</p>
-      </div>
-      <div class="pricing-grid">
-        <div class="price-card">
-          <div>
-            <h3>Découverte</h3>
-            <div class="price-tag">0 DT <span>/ essai</span></div>
-            <p style="color: var(--muted); font-size: 0.92rem;">Pour tester Compta Clair sur votre activité.</p>
-            <ul class="price-features">
-              <li>Application Windows & Android</li>
-              <li>Mode 100 % hors ligne</li>
-              <li>Suivi de trésorerie de base</li>
+      <div class="footer-grid">
+        <div>
+          <a href="#haut" class="brand">
+            <span class="brand-mark js-brand-mark-copy" aria-hidden="true">
+              <img src="assets/logo.png" alt="" width="32" height="32" />
+              <span class="brand-mark-fallback">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 7.5A6.5 6.5 0 1 0 16 16.5" />
+                  <path d="M9 12.5l2.5 2.5L19 7.5" />
+                  <path d="M15.5 7.5H19V11" />
+                </svg>
+              </span>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Compta Clair</span>
+              <span class="brand-sub">Anciennement Cashflow Guard</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            Logiciel autonome hors ligne de pilotage BI, trésorerie, simulation Stress-Test, paie CNSS
+            et fiscalité tunisienne (Jibaya, TVA, RS, CDPF) pour PME et cabinets comptables.
+          </p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Produit</h4>
+            <ul>
+              <li><a href="#apercu">Aperçu</a></li>
+              <li><a href="#modules">Modules</a></li>
+              <li><a href="#profils">PME &amp; Cabinets</a></li>
+              <li><a href="#telecharger">Téléchargements</a></li>
             </ul>
           </div>
-          <a href="#telecharger" class="btn btn-and" style="justify-content: center;">Télécharger</a>
-        </div>
-
-        <div class="price-card featured">
-          <div>
-            <h3>Abonnement Mensuel</h3>
-            <div class="price-tag">49 DT <span>/ mois</span></div>
-            <p style="color: var(--muted); font-size: 0.92rem;">Flexibilité totale sans engagement annuel.</p>
-            <ul class="price-features">
-              <li>Accès complet illimité (Windows + Android)</li>
-              <li>Hub BI, Simulateur Stress-Test & Module Fiscal Tunisien</li>
-              <li>Toutes les mises à jour incluses</li>
-              <li>Support prioritaire</li>
+          <div class="footer-col">
+            <h4>Ressources</h4>
+            <ul>
+              <li><a href="https://github.com/ybensalah/cashflow-guard-releases/releases" target="_blank" rel="noopener">Notes de version</a></li>
+              <li><a href="#hors-ligne">Confidentialité locale</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="mailto:contact@cashflowguard.tn?subject=Compta%20Clair">Contact cabinet</a></li>
             </ul>
           </div>
-          <a href="mailto:contact@cashflowguard.tn?subject=Abonnement%20Mensuel%20Compta%20Clair" class="btn btn-win" style="justify-content: center;">Demander une licence</a>
-        </div>
-
-        <div class="price-card">
-          <div>
-            <h3>Abonnement Annuel</h3>
-            <div class="price-tag">490 DT <span>/ an</span></div>
-            <p style="color: var(--muted); font-size: 0.92rem;">Économisez 2 mois pour votre PME ou cabinet.</p>
-            <ul class="price-features">
-              <li>Toutes les fonctionnalités du plan Mensuel</li>
-              <li>2 mois offerts sur l'année</li>
-              <li>Accompagnement au démarrage</li>
-              <li>Mises à jour majeures incluses</li>
-            </ul>
-          </div>
-          <a href="mailto:contact@cashflowguard.tn?subject=Abonnement%20Annuel%20Compta%20Clair" class="btn btn-and" style="justify-content: center;">Demander une licence</a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Téléchargement -->
-  <section id="telecharger">
-    <div class="container">
-      <div class="section-header">
-        <h2>Télécharger Compta Clair</h2>
-        <p>Téléchargez toujours la dernière version officielle hébergée directement sur GitHub Releases.</p>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Compta Clair. Tous droits réservés.</span>
+        <span class="mono" id="footer-version">Compta Clair v2.5.0 · 100 % Offline-First</span>
       </div>
-      <div class="dl-grid">
-        <div class="dl-card">
-          <h3>💻 Version Windows (PC)</h3>
-          <p style="color: var(--muted); font-size: 0.95rem;">Installateur complet pour Windows 10 / 11 (64-bit). Fonctionne 100 % hors ligne.</p>
-          <a class="btn btn-win js-dl-win" style="justify-content: center;" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Setup.exe">
-            Télécharger pour Windows (Setup .exe)
-          </a>
-          <a class="dl-sublink" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Portable.exe">
-            Ou télécharger la version Portable (.exe sans installation)
-          </a>
-          <div class="dl-note">
-            <strong>Note Windows :</strong> Si Windows SmartScreen affiche un avertissement (logiciel indépendant), cliquez sur <em>« Informations complémentaires »</em> puis <em>« Exécuter quand même »</em>.
-          </div>
-        </div>
-
-        <div class="dl-card">
-          <h3>📱 Version Android (Smartphone)</h3>
-          <p style="color: var(--muted); font-size: 0.95rem;">Application native légère (APK signé) pour consulter et piloter votre trésorerie partout.</p>
-          <a id="dl-and-card-btn" class="btn btn-and js-dl-and" style="justify-content: center;" href="https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard.apk">
-            Télécharger pour Android (v2.5.0 .apk)
-          </a>
-          <div class="dl-note">
-            <strong>Note Android :</strong> Lors de l'installation du fichier APK, autorisez l'option <em>« Installer des applications inconnues »</em> si votre téléphone le demande.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-links">
-        <a href="https://github.com/ybensalah/cashflow-guard-releases/releases" target="_blank" rel="noopener">Notes de version (GitHub)</a>
-        <a href="#fonctionnalites">Fonctionnalités</a>
-        <a href="#telecharger">Téléchargements</a>
-      </div>
-      <p>© 2026 Compta Clair. Tous droits réservés.</p>
     </div>
   </footer>
 
   <script>
-    // =====================================================================
-    // INTERRUPTEUR ABONNEMENTS :
-    // - false = Section Tarifs & lien menu cachés (Gratuit actuellement)
-    // - true  = Section Tarifs & lien menu visibles
-    // =====================================================================
-    const SHOW_PRICING = false;
+    (function () {
+      "use strict";
 
-    if (SHOW_PRICING) {
-      document.querySelectorAll(".js-pricing-block").forEach((el) => {
-        el.classList.remove("pricing-hidden");
+      /* ===================================================================
+         INTERRUPTEUR ABONNEMENTS :
+         - false = Section Tarifs & liens menu cachés (Gratuit actuellement)
+         - true  = Section Tarifs & liens menu visibles
+         =================================================================== */
+      const SHOW_PRICING = false;
+
+      if (SHOW_PRICING) {
+        document.querySelectorAll(".js-pricing-block").forEach((el) => {
+          el.classList.remove("pricing-hidden");
+        });
+        const heroPriceNote = document.getElementById("hero-price-note");
+        if (heroPriceNote) heroPriceNote.textContent = "Offline-First · Sans cloud";
+      }
+
+      /* -------------------------------------------------------------------
+         1. Fallbacks propres si assets/logo.png ou assets/*.webp manquent
+         ------------------------------------------------------------------- */
+      function watchImageFallback(img, container) {
+        if (!img || !container) return;
+        const activate = () => container.classList.add("is-fallback");
+        img.addEventListener("error", activate, { once: true });
+        if (img.complete && img.naturalWidth === 0) activate();
+      }
+
+      document.querySelectorAll(".brand-mark").forEach((mark) => {
+        watchImageFallback(mark.querySelector("img"), mark);
       });
-    }
+      document.querySelectorAll("[data-screen-slot]").forEach((slot) => {
+        watchImageFallback(slot.querySelector("img"), slot);
+      });
 
-    // Met à jour automatiquement la version et les liens depuis version.json
-    fetch("https://raw.githubusercontent.com/ybensalah/cashflow-guard-releases/main/version.json", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!data) return;
+      /* -------------------------------------------------------------------
+         2. Bascule Clair / Sombre (persistance locale sans erreur)
+         ------------------------------------------------------------------- */
+      const themeToggle = document.getElementById("theme-toggle");
+      const metaTheme = document.getElementById("meta-theme-color");
 
-        if (data.version) {
-          const badge = document.getElementById("app-version-badge");
-          if (badge) {
-            badge.textContent = SHOW_PRICING
-              ? `Version ${data.version} — 100 % Hors ligne`
-              : `Version ${data.version} — Gratuit & 100 % Hors ligne`;
+      function applyTheme(theme, persist) {
+        const next = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        if (metaTheme) metaTheme.setAttribute("content", next === "dark" ? "#0A111E" : "#FAFAF8");
+        if (themeToggle) {
+          themeToggle.setAttribute("aria-pressed", String(next === "dark"));
+          themeToggle.setAttribute(
+            "aria-label",
+            next === "dark" ? "Activer le mode clair" : "Activer le mode sombre"
+          );
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("cc-landing-theme", next);
+          } catch (e) {
+            /* Stockage désactivé : la bascule reste active pour la session */
           }
-          const andCardBtn = document.getElementById("dl-and-card-btn");
-          if (andCardBtn) {
-            andCardBtn.textContent = `Télécharger pour Android (v${data.version} .apk)`;
+        }
+      }
+
+      applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
+      if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+          const current = document.documentElement.getAttribute("data-theme");
+          applyTheme(current === "dark" ? "light" : "dark", true);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         3. Menu mobile accessible (sans masquer le CTA Télécharger)
+         ------------------------------------------------------------------- */
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const mobileDrawer = document.getElementById("mobile-drawer");
+
+      function setMenuOpen(open) {
+        if (!menuBtn || !mobileDrawer) return;
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute(
+          "aria-label",
+          open ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation"
+        );
+        mobileDrawer.classList.toggle("is-open", open);
+      }
+
+      if (menuBtn && mobileDrawer) {
+        menuBtn.addEventListener("click", () => {
+          setMenuOpen(menuBtn.getAttribute("aria-expanded") !== "true");
+        });
+        mobileDrawer.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => setMenuOpen(false));
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") {
+            setMenuOpen(false);
+            menuBtn.focus();
           }
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         4. Galerie interactive à onglets (WAI-ARIA + navigation clavier)
+         ------------------------------------------------------------------- */
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function selectTab(targetTab, focusTab) {
+        tabs.forEach((tab) => {
+          const active = tab === targetTab;
+          tab.setAttribute("aria-selected", String(active));
+          tab.setAttribute("tabindex", active ? "0" : "-1");
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.id !== targetTab.getAttribute("aria-controls");
+        });
+        if (focusTab) targetTab.focus();
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => selectTab(tab, false));
+        tab.addEventListener("keydown", (event) => {
+          let nextIndex = null;
+          if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+          else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = tabs.length - 1;
+          if (nextIndex !== null) {
+            event.preventDefault();
+            selectTab(tabs[nextIndex], true);
+          }
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         5. Détection discrète de l'OS (met en avant Windows ou Android)
+         ------------------------------------------------------------------- */
+      const ua = navigator.userAgent || "";
+      const platform = (navigator.userAgentData && navigator.userAgentData.platform) || "";
+      const isAndroid = /android/i.test(ua) || /android/i.test(platform);
+
+      function applyOsPriority() {
+        const heroPrimary = document.getElementById("hero-primary-cta");
+        const heroPrimaryLabel = document.getElementById("hero-primary-label");
+        const heroSecondary = document.getElementById("hero-secondary-cta");
+        const heroSecondaryLabel = document.getElementById("hero-secondary-label");
+        const cardWin = document.getElementById("dl-card-win");
+        const cardAnd = document.getElementById("dl-card-and");
+        const btnWin = document.getElementById("dl-win-btn");
+        const btnAnd = document.getElementById("dl-and-btn");
+
+        if (!isAndroid) return;
+
+        if (heroPrimary && heroSecondary) {
+          heroPrimary.classList.remove("js-dl-win");
+          heroPrimary.classList.add("js-dl-and");
+          heroPrimary.href = "https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard.apk";
+          if (heroPrimaryLabel) heroPrimaryLabel.textContent = "Télécharger pour Android (.apk)";
+
+          heroSecondary.classList.remove("js-dl-and");
+          heroSecondary.classList.add("js-dl-win");
+          heroSecondary.href = "https://github.com/ybensalah/cashflow-guard-releases/releases/latest/download/Cashflow-Guard-Setup.exe";
+          if (heroSecondaryLabel) heroSecondaryLabel.textContent = "Aussi disponible sur Windows (.exe)";
         }
 
-        if (data.downloads && data.downloads.windows) {
-          document.querySelectorAll(".js-dl-win").forEach((el) => {
-            el.href = data.downloads.windows;
-          });
+        if (cardWin && cardAnd) {
+          cardWin.classList.remove("is-recommended");
+          cardAnd.classList.add("is-recommended");
         }
+        if (btnWin && btnAnd) {
+          btnWin.classList.remove("btn-primary");
+          btnWin.classList.add("btn-secondary");
+          btnAnd.classList.remove("btn-secondary");
+          btnAnd.classList.add("btn-primary");
+        }
+      }
 
-        if (data.downloads && data.downloads.android) {
-          document.querySelectorAll(".js-dl-and").forEach((el) => {
-            el.href = data.downloads.android;
-          });
+      applyOsPriority();
+
+      /* -------------------------------------------------------------------
+         6. Synchronisation dynamique avec version.json (URLs https strictes)
+         ------------------------------------------------------------------- */
+      function safeHttpsUrl(value) {
+        if (typeof value !== "string") return null;
+        try {
+          const parsed = new URL(value);
+          return parsed.protocol === "https:" ? parsed.toString() : null;
+        } catch (e) {
+          return null;
         }
+      }
+
+      function formatDateFR(isoDate) {
+        if (typeof isoDate !== "string" || !/^\d{4}-\d{2}-\d{2}/.test(isoDate)) return null;
+        const parsed = new Date(isoDate + "T00:00:00");
+        if (Number.isNaN(parsed.getTime())) return null;
+        return new Intl.DateTimeFormat("fr-FR", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        }).format(parsed);
+      }
+
+      function derivePortableUrl(winUrl) {
+        if (!winUrl) return null;
+        if (winUrl.includes("Cashflow-Guard-Setup.exe")) {
+          return winUrl.replace("Cashflow-Guard-Setup.exe", "Cashflow-Guard-Portable.exe");
+        }
+        return null;
+      }
+
+      fetch("https://raw.githubusercontent.com/ybensalah/cashflow-guard-releases/main/version.json", {
+        cache: "no-store",
       })
-      .catch(() => {});
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data || typeof data !== "object") return;
+
+          if (typeof data.version === "string" && data.version.trim()) {
+            const ver = data.version.trim();
+            const label = "v" + ver;
+            ["hero-version-tag", "release-version-label", "dl-win-ver", "dl-and-ver"].forEach((id) => {
+              const el = document.getElementById(id);
+              if (el) el.textContent = label;
+            });
+            const footerVer = document.getElementById("footer-version");
+            if (footerVer) footerVer.textContent = "Compta Clair " + label + " · 100 % Offline-First";
+          }
+
+          const formattedDate = formatDateFR(data.releaseDate);
+          if (formattedDate) {
+            const heroDate = document.getElementById("hero-release-date");
+            if (heroDate) heroDate.textContent = formattedDate;
+            const relDate = document.getElementById("release-date-label");
+            if (relDate) relDate.textContent = "Publiée le " + formattedDate;
+          }
+
+          if (typeof data.notes === "string" && data.notes.trim()) {
+            const relNotes = document.getElementById("release-notes-label");
+            if (relNotes) relNotes.textContent = data.notes.trim();
+          }
+
+          if (data.downloads && typeof data.downloads === "object") {
+            const winUrl = safeHttpsUrl(data.downloads.windows);
+            const portableUrl = safeHttpsUrl(data.downloads.portable) || derivePortableUrl(winUrl);
+            const andUrl = safeHttpsUrl(data.downloads.android);
+
+            if (winUrl) {
+              document.querySelectorAll(".js-dl-win").forEach((el) => {
+                el.href = winUrl;
+              });
+            }
+            if (portableUrl) {
+              document.querySelectorAll(".js-dl-portable").forEach((el) => {
+                el.href = portableUrl;
+              });
+            }
+            if (andUrl) {
+              document.querySelectorAll(".js-dl-and").forEach((el) => {
+                el.href = andUrl;
+              });
+            }
+          }
+        })
+        .catch(() => {
+          /* Mode hors ligne : les valeurs v2.5.0 embarquées restent affichées */
+        });
+    })();
   </script>
 </body>
 </html>
